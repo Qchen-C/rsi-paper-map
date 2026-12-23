@@ -16,15 +16,16 @@ relatedPapers: ["posttrainbench", "verified-synthetic-data", "evaluating-agents-
 readNext: ["posttrainbench", "verified-synthetic-data"]
 featured: false
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://openreview.net/pdf?id=DlhLLVhrZB", "https://arxiv.org/abs/2605.22564"]
 summaryEn: "ESDAE evaluates whether synthetic benchmarks reproduce real multi-turn, tool-calling agent trajectories. It compares instructions, intermediate responses, tool calls, final outputs, and downstream evaluation rather than trusting one aggregate similarity score."
 summaryZh: "ESDAE 评估合成基准是否真实复现多轮工具调用智能体轨迹，并分别比较任务指令、中间回答、工具调用、最终输出与下游评测，而不是依赖单一相似度分数。"
 problemEn: "Real agent traces may be private, proprietary, or scarce, but replacing them with synthetic data can create a benchmark that looks plausible while measuring the wrong distribution."
 problemZh: "真实智能体轨迹可能敏感、专有或稀缺，但用合成数据替代时，可能得到外观合理却衡量错误分布的基准。"
-methodEn: "The framework measures validity, fidelity, and diversity across four trajectory layers and includes downstream agent-evaluation agreement. Controlled generation schemes inject known failure modes to test whether the metrics detect them."
-methodZh: "框架在四个轨迹层面衡量有效性、保真度与多样性，并检查下游智能体评测一致性；研究通过受控生成方案注入已知失败模式，验证指标能否识别。"
+methodEn: "The framework splits real and synthetic trajectories into dialogue turns, tool calls and final outputs. A rule or LLM judge checks whether each synthetic sequence of calls and its output actually fulfill the instruction.\n\nTo measure fidelity, it compares distributions such as the number of turns, tool frequencies and which tool follows a given call. Entropy measures diversity separately: a generator could produce valid traces by repeating a narrow set of plans.\n\nThe same agents tackle both benchmarks. Differences in success rates and agreement between agent rankings test whether the synthetic benchmark preserves difficulty and relative performance. Controlled distortions test which metrics detect each defect."
+methodZh: "把真实轨迹和合成轨迹拆成多轮问答、工具调用和最终输出。先用规则或大模型裁判逐条检查：合成的调用序列和输出能否完成指令？\n\n再对比两组数据的对话轮数、工具使用频率，以及调用某工具后下一步选什么工具等分布，衡量保真度。多样性另用熵衡量，因为反复套用少数方案也可能每次都有效。\n\n让同一批智能体分别做两套题，用成功率差距和排名相关性检查难度与相对表现是否保留。研究还人为引入已知偏差，检验哪些指标能发现它们。"
+methodSource: "https://arxiv.org/pdf/2605.22564v1#page=3"
 resultsEn: "Experiments on recent agent benchmarks show that ESDAE detects fine-grained fidelity and diversity changes and that no single metric adequately characterizes synthetic evaluation data."
 resultsZh: "在近期智能体基准上的实验表明，ESDAE 能识别细粒度保真度与多样性变化，而且没有任何单一指标足以刻画合成评测数据。"
 limitationsEn: "The framework still needs a real reference dataset, so it cannot solve evaluation where no trustworthy baseline exists. Metric coverage does not guarantee privacy or semantic validity for every deployment."

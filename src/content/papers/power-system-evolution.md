@@ -16,15 +16,16 @@ relatedPapers: ["llm-fe", "scaling-law-discovery", "simple-code-evolution-baseli
 readNext: ["llm-fe", "simple-code-evolution-baselines"]
 featured: false
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://openreview.net/pdf?id=djdSNvWpJ7"]
 summaryEn: "This work applies recursive LLM-guided evolution to warm-start design for unit-commitment and economic-dispatch optimization. The system critiques failures, evolves interpretable scoring functions, and tunes solver hyperparameters from fitness feedback."
 summaryZh: "该工作把大模型引导的递归演化用于机组组合与经济调度的热启动设计。系统根据适应度反馈诊断失败、演化可解释评分函数，并自动调整求解器超参数。"
 problemEn: "Large power-system mixed-integer programs depend heavily on variable selection and warm-start configuration, but expert heuristics transfer poorly and learned alternatives can be expensive to retrain."
 problemZh: "大规模电力系统混合整数规划高度依赖变量选择与热启动配置，但专家启发式迁移性有限，学习式方案重新训练又很昂贵。"
-methodEn: "Power-system theory constrains the candidate representation, while an LLM diagnoses poor schedules and proposes revisions to scoring formulas and parameters. An evolutionary loop evaluates candidates with solver fitness and retains better strategies."
-methodZh: "电力系统理论约束候选表示，大模型诊断较差调度并提出评分公式与参数修改；演化闭环通过求解器适应度评价候选并保留更优策略。"
+methodEn: "The authors simplify the unit commitment and economic dispatch model, then solve its linear relaxation. A candidate heuristic ranks discrete variables using signals such as reduced cost and specifies what fraction to fix.\n\nFixing selected variables yields a smaller scheduling problem. A feasible solution supplies an initial cost bound for the full solver, which can then prune branches without treating those preliminary choices as final commitments.\n\nThe search prioritizes reaching the required optimality gap before rewarding speed. An LLM reviews feasibility, gap and runtime, revises the ranking formula and fixing parameters, and retains revisions that perform at least as well as their parents."
+methodZh: "作者先化简机组组合与经济调度模型，再求解其线性松弛问题。每套候选启发式规则都要根据约化成本等信息给离散变量排序，并决定预先固定多大比例的变量。\n\n固定部分变量后，先求解规模较小的调度子问题。把可行解交给完整模型作为初始成本上界，求解器就能提前剪枝，又不必把初选的开关状态当作最终决定。\n\n评价时先看最优性间隙是否达标，再比较速度。大模型根据可行性、间隙和耗时诊断问题，修改评分公式、固定阈值与比例；只有表现不差于父代的改动才会保留。"
+methodSource: "https://openreview.net/pdf/be67c5be8bf7a63bef4a8f8ca5e7740501318e0b.pdf#page=4"
 resultsEn: "On realistic UC/ED benchmarks, the paper reports substantial speedups over Gurobi and baseline warm starts while maintaining solution quality. The loop discovers interpretable choices such as log-transformed reduced-cost scores."
 resultsZh: "在真实感 UC/ED 基准上，论文报告其相对 Gurobi 与基线热启动获得显著加速，同时维持解质量；闭环还发现了对约化成本做对数变换等可解释评分方式。"
 limitationsEn: "Performance depends on benchmark fidelity, solver settings, and operational constraints. A faster warm start does not replace feasibility, contingency, or reliability checks required in real grids."

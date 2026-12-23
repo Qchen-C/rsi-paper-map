@@ -16,15 +16,16 @@ relatedPapers: ["causalevolve", "scaling-law-discovery", "gasp"]
 readNext: ["gasp", "scaling-law-discovery"]
 featured: false
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://arxiv.org/abs/2605.14831", "https://openreview.net/pdf?id=6GTlSlWW9C"]
 summaryEn: "The paper formalizes interestingness as expected future compression progress: a task is valuable when more computation is likely to reveal a shorter or faster description. It studies whether past breakthroughs can predict that future value."
 summaryZh: "论文把“有趣性”形式化为预期的未来压缩进展：如果投入更多计算可能发现更短或更快的描述，那么这个任务就更值得继续探索；研究进一步检验过去的突破能否预测这种未来价值。"
 problemEn: "A recursively improving system cannot search every task or datum equally. It needs a prospective signal for where future learning progress is likely, rather than only measuring novelty or past error."
 problemZh: "递归改进系统不可能同等搜索所有任务或数据，因此需要一个面向未来的信号，判断哪里更可能继续产生学习进展，而不能只看新颖度或历史误差。"
-methodEn: "Using Kolmogorov Complexity and Algorithmic Statistics, the authors analyze complexity-runtime profiles under Length, Algorithmic, and Speed priors. They derive expected future progress from the timing of observed compression breakthroughs and test the predictions in three universal computational paradigms."
-methodZh: "作者使用 Kolmogorov 复杂度与算法统计学，在长度先验、算法先验和速度先验下分析复杂度—运行时间曲线，从已观察到的压缩突破时间推导未来进展期望，并在三种通用计算范式中实验验证。"
+methodEn: "For each output string, consider the shortest program that produces it within a given runtime budget. Increasing the budget traces a staircase: each drop marks a shorter description, while the flat stretches measure time without progress.\n\nThe authors condition on the observed part of this curve and weight possible continuations under three priors: length, algorithmic and speed. They derive both the probability of another drop and the expected amount of compression still available.\n\nTo test these predictions under finite budgets, they enumerate short programs in 2-Tag systems, Rule 110 and Brainfuck. Grouping runs by output lets them compare time since the last drop with subsequent savings."
+methodZh: "对每个输出字符串，考察能在给定时间内生成它的最短程序。逐步放宽运行时间，画出一条阶梯曲线：每次下降代表找到更短的描述，水平段则记录多久没有进展。\n\n给定已经观察到的这段曲线，在长度先验、算法先验和速度先验下分别给可能的后续走势赋权。作者据此推导两个量：再次下降的概率，以及预期还能压缩多少。\n\n为在有限预算下检验理论，研究者枚举 2-Tag 系统、规则 110 元胞自动机和 Brainfuck 中的短程序。按输出分组后，对照上一次突破距今的时长与后续实际节省的描述长度。"
+methodSource: "https://arxiv.org/pdf/2605.14831v1#page=2"
 resultsEn: "Expected future progress decays exponentially with the time since the last breakthrough. The Algorithmic Prior is more optimistic than the Length Prior, producing a quadratic increase in expected discovery for the same observed profile."
 resultsZh: "预期未来进展会随上次突破距今时间呈指数衰减；在相同观测曲线下，算法先验比长度先验更乐观，使预期发现量呈二次增长。"
 limitationsEn: "The formal results rely on idealized universal search and prior choices that are not directly computable at realistic scale. Translating compression progress into practical task selection for neural agents remains an open engineering problem."

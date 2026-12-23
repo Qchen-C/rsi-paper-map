@@ -16,15 +16,16 @@ relatedPapers: ["agent0", "execution-grounded-ai-research", "lang-pinn"]
 readNext: ["agent0"]
 featured: false
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://arxiv.org/abs/2510.05571"]
 summaryEn: "EvoPresent is a self-improving agent framework for turning academic papers into coherent, visually appealing presentations delivered by virtual characters. Its central evaluator, PresAesth, scores aesthetics, identifies defects, and provides comparative feedback for revision."
 summaryZh: "EvoPresent 是一个把学术论文转成连贯、视觉美观并可由虚拟角色讲解的自我改进智能体框架。核心评估器 PresAesth 负责美学评分、缺陷定位与比较反馈，以驱动修订。"
 problemEn: "Automated presentation systems often optimize content extraction without reliable signals for storytelling, layout quality, or delivery, so repeated self-correction can preserve or amplify unattractive designs."
 problemZh: "自动演示系统常只优化内容抽取，却缺少对叙事、版式美感和讲解效果的可靠信号，因此反复自我修订可能保留甚至放大糟糕设计。"
-methodEn: "The framework combines narrative construction, aesthetic-aware slide design, and virtual-character delivery. PresAesth is trained with multi-task reinforcement learning to support scalar scoring, defect adjustment, and pairwise comparison, then feeds these judgments back to the generation agents."
-methodZh: "框架结合叙事构建、审美感知的幻灯片设计与虚拟角色讲解。PresAesth 通过多任务强化学习同时学习评分、缺陷调整和成对比较，并把判断反馈给生成智能体。"
+methodEn: "The Storyline Agent reorganizes the paper into a talk, matching figures and equations to each argument and drafting a script. The Scholar Agent fills gaps with background material and illustrations. The Design Agent plans the layout before applying CSS and rendering HTML slides.\n\nThe Checker uses PresAesth, trained with multi-task GRPO to score individual slides, identify defects and compare two revisions against a baseline. It sends specific layout, typography or illustration problems back to the planner.\n\nA slide that meets the score threshold needs no further revision. If a change hurts quality, the checker can revert it. At the iteration limit, it chooses the highest-scoring version and synchronizes the slides with narration."
+methodZh: "叙事智能体把论文改写成讲稿，为论点配上图表和公式；学术智能体补充背景与示意图。设计智能体先排版，再套用 CSS 样式，渲染为 HTML 幻灯片。\n\n检查智能体调用 PresAesth。这个模型用多任务 GRPO 学习给单页打分、定位缺陷、比较两种修改谁比原稿进步更大。检查结果会指出布局、字体或配图的具体问题，交给排版模块修改。\n\n页面得分达标就停止修订，改差了可退回旧版。达到轮数上限仍未达标时，取历次评分最高的版本，再按旁白时长安排每页的展示时间。"
+methodSource: "https://arxiv.org/pdf/2510.05571v2#page=3"
 resultsEn: "The authors introduce EvoPresent Benchmark with resources from 650 top-tier AI papers and 2,000 slide pairs. Their findings emphasize that high-quality feedback is necessary for self-improvement, expose a visual-design versus content-construction trade-off, and report stronger generalization from multi-task RL."
 resultsZh: "作者构建了 EvoPresent Benchmark，包含 650 篇顶会 AI 论文的多模态资源与 2,000 对不同美学水平的幻灯片。结果强调高质量反馈是自我改进的必要条件，揭示视觉设计与内容构建的权衡，并报告多任务 RL 带来更强泛化。"
 limitationsEn: "Aesthetic quality is subjective and culturally dependent, while benchmark resources are concentrated in top-tier AI presentations. A strong visual evaluator may still reward polish over scientific accuracy or accessibility."

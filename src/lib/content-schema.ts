@@ -16,7 +16,7 @@ const DIFFICULTIES = ['entry', 'intermediate', 'advanced'] as const;
 const SOURCE_PAGE = 'https://recursive-workshop.github.io/papers.html';
 const CONTENT_FIELDS = [
   'summaryEn', 'summaryZh', 'problemEn', 'problemZh',
-  'methodEn', 'methodZh', 'resultsEn', 'resultsZh',
+  'resultsEn', 'resultsZh',
   'limitationsEn', 'limitationsZh', 'whyReadEn', 'whyReadZh',
   'feedbackSource', 'updatedObject', 'updateMechanism', 'successSignal',
   'loopSummaryEn', 'loopSummaryZh',
@@ -67,6 +67,25 @@ function push(issues: ValidationIssue[], path: string, valid: boolean, message: 
   if (!valid) issues.push({ path, message });
 }
 
+export function methodPoints(text: string): string[] {
+  return text.split('\n\n').map((point) => point.trim());
+}
+
+// The CLI and Astro both validate the pairs rendered together on the detail page.
+export function validateMethod(data: PaperData): ValidationIssue[] {
+  const issues: ValidationIssue[] = [];
+  if (data.evidenceStatus === 'metadata' && data.methodSource === undefined) return issues;
+  push(issues, 'methodSource', isUrl(data.methodSource), 'methodSource must be an HTTP(S) primary source');
+  if (data.evidenceStatus !== 'metadata') {
+    for (const field of ['methodEn', 'methodZh']) {
+      const text = data[field];
+      const points = typeof text === 'string' ? methodPoints(text) : [];
+      push(issues, field, points.length === 3 && points.every(Boolean), `${field} must contain three non-empty paragraphs separated by a blank line`);
+    }
+  }
+  return issues;
+}
+
 function parsePaper(input: unknown): ParseResult<PaperData> {
   if (!isRecord(input)) {
     return { success: false, error: { issues: [{ path: '', message: 'paper must be an object' }] } };
@@ -105,6 +124,7 @@ function parsePaper(input: unknown): ParseResult<PaperData> {
   push(issues, 'verifiedAt', typeof input.verifiedAt === 'string' || input.verifiedAt instanceof Date, 'verifiedAt is required');
   push(issues, 'evidenceSources', Array.isArray(input.evidenceSources) && input.evidenceSources.length > 0 && input.evidenceSources.every(isUrl), 'evidenceSources must contain a valid URL');
 
+  issues.push(...validateMethod(input));
   if (input.evidenceStatus !== 'metadata') {
     for (const field of CONTENT_FIELDS) {
       push(issues, field, isNonEmptyString(input[field]), `${field} is required for checked content`);

@@ -16,15 +16,16 @@ relatedPapers: ["attwarp", "tangramsr", "agent0-vl"]
 readNext: ["attwarp", "tangramsr"]
 featured: false
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://openreview.net/pdf?id=BtHRvwzJj8", "https://arxiv.org/abs/2601.17420"]
 summaryEn: "CoT-Seg is a training-free pipeline that decomposes an implicit visual query, generates a target mask, evaluates that mask against the query and reasoning trace, and iteratively corrects mismatches."
 summaryZh: "CoT-Seg 是无需训练的流程：先分解隐含视觉查询，生成目标掩码，再依据原查询与推理轨迹评估掩码，并迭代纠正不匹配。"
 problemEn: "Reasoning segmentation fails on ambiguous language, visually similar objects, and out-of-domain knowledge; direct mask generation offers little opportunity to diagnose semantic mistakes."
 problemZh: "推理分割在歧义语言、相似物体和分布外知识上容易失败；直接生成掩码也缺少诊断语义错误的机会。"
-methodEn: "A pretrained MLLM turns the request into fine-grained meta-instructions, optionally retrieves missing knowledge, identifies the object, and calls a segmenter. A self-evaluation stage compares the result with the reasoning and requests refinements."
-methodZh: "预训练 MLLM 把请求转成细粒度元指令，必要时检索缺失知识，识别对象并调用分割器；自评阶段把结果与推理对照并请求修正。"
+methodEn: "Given an image and an indirect request, a multimodal reasoner first asks about the scene and object category, then narrows the target by location, size and relations. If the image alone is insufficient, it can retrieve supporting text or images.\n\nThe reasoner translates its findings into inputs the chosen segmenter accepts, such as text, coordinates or a box. The segmenter produces a first mask. An evaluator then checks the mask against the original request and image for both missed and extra regions.\n\nThe evaluator issues separate prompts for additions and removals. The segmenter’s positive mask adds to the original pixel scores and the negative one subtracts from them. The evaluator can undo a bad revision; the loop ends on acceptance or a round limit."
+methodZh: "给定图片和没有直接点名目标的请求，多模态推理器先询问场景和物体类别，再按位置、大小、相互关系逐步缩小范围。仅凭图像不能判断时，还可以检索辅助文字或图片。\n\n推理器把判断转成当前分割器支持的输入，例如文字、坐标或边界框。分割器生成第一版掩码。评估器回到原图和用户请求，分别检查目标哪里漏选了、背景哪里被多选了。\n\n评估器把补选和删除写成两条独立指令。分割器据此生成正负掩码，在原有像素分数上加上漏选区域、减去误选区域，再重新判定边界。如果改得更差可以回退，直到评估通过或达到轮数上限。"
+methodSource: "https://arxiv.org/pdf/2601.17420v1#page=4"
 resultsEn: "The paper introduces ReasonSeg-Hard and reports stronger reliability and robustness than prior reasoning-segmentation approaches, especially on complex, ambiguous, and error-prone examples."
 resultsZh: "论文提出 ReasonSeg-Hard，并报告其相较已有推理分割方法具有更强可靠性与稳健性，尤其适用于复杂、歧义和易错样例。"
 limitationsEn: "The pipeline depends on proprietary-model reasoning and its self-evaluation can share the same blind spots as generation. Repeated calls and retrieval increase latency, and verbal confidence is not pixel-level proof."

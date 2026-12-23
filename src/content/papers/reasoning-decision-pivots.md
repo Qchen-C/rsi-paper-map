@@ -16,15 +16,16 @@ relatedPapers: ["test-time-self-distillation", "self-evolving-rubrics", "context
 readNext: ["test-time-self-distillation", "self-evolving-rubrics"]
 featured: false
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://arxiv.org/abs/2509.21549", "https://openreview.net/pdf?id=V1u6SYBd5a"]
 summaryEn: "ROMA assumes that stylistically different correct reasoning traces converge on a small set of indispensable decision pivots. It mines those shared checkpoints, rewrites verbose traces into concise Short-Path Reasoning, and trains the model to prefer the compressed explanations."
 summaryZh: "ROMA 假设风格各异的正确推理轨迹会汇聚到一小组不可缺少的决策枢纽。它挖掘这些共享检查点，把冗长轨迹改写成简洁的 Short-Path Reasoning，再训练模型偏好这些压缩解释。"
 problemEn: "Whole-answer rewards are too coarse to supervise reasoning, while verifying every free-form intermediate step is expensive and often impossible. Long correct traces also contain repetition and accidental details."
 problemZh: "整答案奖励过于粗糙，无法监督推理过程；逐步验证自由形式中间过程又昂贵且常不可行。长篇正确轨迹还包含重复与偶然细节。"
-methodEn: "The model samples multiple successful reasoning paths for each labeled question. A lightweight verifier aggregates majority-shared facts and logic into a short path, then preference learning treats the synthesized short path as preferred over individual verbose traces."
-methodZh: "模型为每个带标签问题采样多条成功推理路径；轻量验证器把多数路径共享的事实与逻辑聚合成短路径，再通过偏好学习让模型更偏好该短路径而非单条冗长轨迹。"
+methodEn: "For a labeled question, ROMA samples multiple explanations and keeps those ending in the correct answer. If none qualify, it reveals the answer and resamples explanations, keeping difficult questions in the training pool.\n\nA separate verifier, adapted with LoRA on the training split, looks for facts and decisions shared across successful explanations. It rewrites them as a short path and checks that the reasoner still reaches the correct answer from it.\n\nDirect preference optimization pairs this short path with each alternative successful trace. Both sides reach the same answer, so the preference concerns which steps to keep. At test time the reasoner works without the verifier."
+methodZh: "针对一道有答案标签的题，ROMA 采样多条解释，只保留最终答对的路径。若没有一条合格，就给出正确答案再采样解释，避免难题从训练集中消失。\n\n独立验证器只用训练集做 LoRA 微调，从多条成功路径中提取共同依赖的事实和关键判断，合并为一条短路径，再检查推理模型据此能否仍然答对。\n\n直接偏好优化把短路径与其余每条成功路径分别配对，优先学习短路径。两边的最终答案都对，偏好信号因而指向哪些步骤值得保留。测试时只需推理模型，无需验证器。"
+methodSource: "https://arxiv.org/pdf/2509.21549v3#page=3"
 resultsEn: "Experiments on LogiQA, MedQA, and MATH500 report simultaneous improvements in downstream answer accuracy and reasoning quality, without human-written rationales or handcrafted reasoning metrics."
 resultsZh: "在 LogiQA、MedQA 与 MATH500 上，实验报告答案准确率与推理质量同时提升，且不需要人工推理标注或手工推理指标。"
 limitationsEn: "The shared-pivot assumption may discard rare but valid solution strategies, and pivot extraction can inherit majority errors. The pipeline still uses answer labels and an auxiliary verifier."

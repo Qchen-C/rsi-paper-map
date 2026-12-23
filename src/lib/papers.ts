@@ -10,6 +10,8 @@ export interface PaperIndexItem {
   keywords: string[];
   summaryEn: string;
   summaryZh: string;
+  methodEn: string;
+  methodZh: string;
   themes: string[];
   evidenceStatus: EvidenceStatus;
   difficulty: Difficulty;
@@ -50,6 +52,8 @@ export function toPaperIndexItem(entry: ContentEntryLike): PaperIndexItem {
     keywords: stringArray(data.keywords),
     summaryEn: String(data.summaryEn ?? ''),
     summaryZh: String(data.summaryZh ?? ''),
+    methodEn: String(data.methodEn ?? ''),
+    methodZh: String(data.methodZh ?? ''),
     themes: stringArray(data.themes),
     evidenceStatus: data.evidenceStatus as EvidenceStatus,
     difficulty: data.difficulty as Difficulty,

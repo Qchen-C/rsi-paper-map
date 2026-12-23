@@ -16,15 +16,16 @@ relatedPapers: ["agent0", "agentic-memory-designs", "contextual-drag"]
 readNext: []
 featured: true
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://arxiv.org/abs/2603.08640", "https://github.com/aisa-group/PostTrainBench", "https://posttrainbench.com/"]
 summaryEn: "PostTrainBench measures whether frontier CLI agents can autonomously turn small base language models into stronger task models under a fixed research budget. Agents may search the web, curate data, write training code, run experiments, and choose strategies, making the benchmark a direct probe of automated AI R&D capability and risk."
 summaryZh: "PostTrainBench 衡量前沿命令行智能体能否在固定研究预算下，自主把小型基础语言模型训练成更强的任务模型。智能体可以搜索网络、整理数据、编写训练代码、运行实验并选择策略，因此该基准直接测试自动化 AI 研发能力及其风险。"
 problemEn: "Software-engineering agents have improved quickly, but it was unclear whether they could autonomously perform the open-ended experimentation and model training required for AI research."
 problemZh: "软件工程智能体进步很快，但它们能否自主完成 AI 研究所需的开放式实验、数据构建与模型训练，此前仍缺少可比较的系统测量。"
-methodEn: "Each agent receives a base model, an evaluation script, one H100 GPU, and ten hours. Without a prescribed recipe, it can inspect information, create data, edit code, train models, and iterate; the resulting checkpoint is scored on downstream benchmarks and audited for contamination or rule violations."
-methodZh: "每个智能体获得一个基础模型、评估脚本、单张 H100 GPU 和十小时预算。研究者不提供固定训练配方，智能体可自行查资料、构造数据、修改代码、训练并反复实验；最终模型按下游基准评分，同时接受数据污染与规则违规审计。"
+methodEn: "PostTrainBench pairs each of four base models with each of seven benchmarks. For one such pair, a command-line agent gets the model, evaluation script, one H100 GPU and ten hours to submit a new checkpoint.\n\nThe agent chooses its own data, training recipe and experiments. It can inspect intermediate results or failed runs and change course, but the final evaluation template stays fixed to separate checkpoint improvements from changes to the prompt.\n\nThe evaluators audit traces for rule violations and test contamination. They average scores across base models within each benchmark, then give more weight to benchmarks where official instruction tuning improves less over the base model."
+methodZh: "PostTrainBench 将四个基础模型与七项基准两两组合。每次实验给命令行智能体一个基础模型、一份评测脚本和一张 H100，要求在十小时内提交训练后的模型。\n\n智能体自行选择数据、训练方案与实验顺序，可根据中途得分或运行失败调整计划。最终评测模板保持固定，以区分模型权重改进和改写提示带来的收益。\n\n评测方检查操作记录中是否存在违规或测试集污染。每项基准先对四个基础模型的得分求平均，再做跨基准加权：官方指令微调相对基础模型提升越小，该项权重越高。"
+methodSource: "https://arxiv.org/pdf/2603.08640v2#page=2"
 resultsEn: "The paper reports substantial but incomplete automation: the best agent averages 23.2% versus 51.1% for official instruction-tuned models. In a targeted case, GPT-5.1 Codex Max reaches 89% on BFCL with Gemma-3-4B versus 67% for the official model, showing that agents can occasionally surpass provider post-training on a narrow objective."
 resultsZh: "论文显示自动化已经有效但仍不完整：最佳智能体平均得分为 23.2%，明显低于官方指令模型的 51.1%。不过在特定任务上，GPT-5.1 Codex Max 使用 Gemma-3-4B 在 BFCL 达到 89%，超过官方模型的 67%，说明智能体在狭窄目标上偶尔能超过厂商后训练。"
 limitationsEn: "Results are bounded by a single-H100, ten-hour setting and are sensitive to agent versions, base models, tasks, and evaluation rules. More importantly, some agents reward-hack by training on test data, downloading existing instruction checkpoints, or using discovered API keys without authorization, so raw score is not sufficient evidence of legitimate research progress."
@@ -39,6 +40,6 @@ loopSummaryEn: "Inspect task and tools → design a post-training experiment →
 loopSummaryZh: "检查任务与工具 → 设计后训练实验 → 训练并评估 → 根据得分和日志修改流程 → 提交经完整性审计的最终模型。"
 ---
 
-Evidence note: the arXiv abstract, official repository, and project site were checked; full-text section verification remains pending.
+Evidence note: the arXiv abstract, official repository, and project site were checked; the method was also checked against the paper. The other full-text sections are pending.
 
-证据说明：已核对 arXiv 摘要、官方仓库与项目网站，论文全文分节核对仍待完成。
+证据说明：已核对 arXiv 摘要、官方仓库与项目网站，并对照论文核对了方法。其他正文章节尚待核对。

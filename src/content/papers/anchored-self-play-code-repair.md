@@ -16,15 +16,16 @@ relatedPapers: ["ace-code-evolution", "gasp", "agent0"]
 readNext: ["ace-code-evolution", "gasp"]
 featured: true
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://openreview.net/pdf?id=lTbBFAoPSA", "https://proceedings.mlr.press/v306/choi26f.html"]
 summaryEn: "Anchored Self-Play trains one model to alternate between creating bugs and repairing them, but uses a small set of real bugs to prevent the synthetic curriculum from drifting toward unrealistic failure modes."
 summaryZh: "Anchored Self-Play 让同一模型交替制造 bug 与修复 bug，同时用一小组真实 bug 作为锚点，防止合成课程漂移到不现实的失败模式。"
 problemEn: "Unit tests can certify that code fails and that a repair passes, but they cannot tell whether a generated bug resembles errors encountered in practice. Standard self-play can therefore improve on its own synthetic distribution while getting worse on human bugs."
 problemZh: "单元测试能验证代码是否失败、修复是否通过，却无法判断生成 bug 是否像现实错误；标准自博弈因此可能只在自身合成分布上变强，却在人类 bug 上退化。"
-methodEn: "A generator edits correct code into test-failing bugs and a fixer repairs them, creating an automatic curriculum. ASP adds an embedding-similarity reward that steers generated bugs toward a small reference set and mixes reference bugs into fixer training."
-methodZh: "生成器把正确代码改成测试失败的 bug，修复器再修复它们，形成自动课程。ASP 通过嵌入相似度奖励把生成 bug 拉向小型参考集，并在修复器训练中混入参考 bug。"
+methodEn: "A single model alternates between introducing a bug into a correct solution and repairing it. The edited program must run under the test harness and fail at least one test. The fixer sees the specification, faulty code and test output, not the original solution.\n\nThe fixer earns a reward only for passing all tests. The generator is scored using several independent repair attempts: a bug that is sometimes fixed is more useful than one the current fixer always or never solves.\n\nA small reference set anchors both roles. Similarity between the generated edit and nearby reference edits adjusts the generator’s reward. Some training episodes substitute a reference bug for the synthetic one; only the fixer learns on those episodes. GRPO updates the shared model."
+methodZh: "同一模型先在正确程序中引入错误，再扮演修复器。改坏的程序必须能在测试框架中运行，且至少有一项测试失败。修复器只能看到题目、出错的代码和测试输出，看不到原解。\n\n修复后的程序通过全部测试才得分。生成器的奖励取决于多次独立修复的成功率：有时能修好的错误比次次都能修好或始终修不好的错误更适合当前训练。\n\n一小组参考错误从两端约束自博弈。系统比较生成改动与相近参考改动的向量相似度，调整生成器奖励；另有部分轮次直接换入参考错误，这时只训练修复器。两个角色通过 GRPO 更新同一个模型。"
+methodSource: "https://arxiv.org/pdf/2607.03523v1#page=4"
 resultsEn: "On BugSourceBench, ASP improves average fix rate over standard self-play by 25% relative, or 7.2 percentage points absolute. Reported gains include 11 points on LM-originated bugs and 3.4 points on human-authored bugs."
 resultsZh: "在 BugSourceBench 上，ASP 相对标准自博弈的平均修复率提升 25%，即绝对提升 7.2 个百分点；其中模型来源 bug 提升 11 点，人类编写 bug 提升 3.4 点。"
 limitationsEn: "The anchor set must represent the target bug distribution, and embedding similarity is only a proxy for realism. Unit tests may still under-specify intended behavior, so passing repairs are not always semantically correct."

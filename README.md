@@ -8,6 +8,8 @@
 
 - Original English paper titles with bilingual explanations of the problem, method, results, limitations, and reasons to read.
 - 英文原始标题，以及对问题、方法、结果、局限和阅读价值的中英双语解释。
+- Three paired method notes per paper with a link to the relevant PDF page or the authors' project. Search covers both languages of the method text.
+- 每篇方法分为三个中英对照要点，附论文对应页或作者项目链接。论文库支持检索中英文方法正文。
 - Nine research themes and five prerequisite-aware reading paths, including a ten-paper entry route.
 - 九个研究主题和五条考虑先修关系的阅读路线，其中入门路线包含十篇论文。
 - Search and filters for themes, evidence level, difficulty, and presentation type.
@@ -58,6 +60,10 @@ Each paper record includes:
 - provenance: evidence status, checked sections, verification date, and evidence URLs.
 
 论文记录位于 `src/content/papers/*.md`。每条记录必须同时包含来源身份、中英双语分析、学习结构、自我改进闭环字段与证据溯源信息。英文论文标题必须保持原文，不做翻译替换；中文标题作为辅助字段提供。
+
+Keep `methodEn` and `methodZh` as single-line JSON strings, each containing three corresponding paragraphs separated by `\n\n`. Set `methodSource` to the paper PDF with `#page=N` (use a versioned URL when possible) or the authors' project page for a conceptual overview. Include `method` in `checkedSections` only when checked against the paper; this alone does not qualify as `full-text-checked`.
+
+`methodEn` 和 `methodZh` 保持单行 JSON 字符串，用 `\n\n` 分隔三个一一对应的要点。方法论文可解释输入、关键操作和反馈如何影响下一轮；评测论文可解释对照设置、指标和干预。`methodSource` 指向论文对应页（优先使用带版本号和 `#page=N` 的 PDF）。仅依据作者项目页概述的，链接到项目页，不在 `checkedSections` 中标记 `method`。只核对方法不等于核对全文。
 
 ## Add or revise a paper · 新增或修订论文
 

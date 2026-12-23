@@ -34,6 +34,7 @@ async function runCli() {
   for (const entry of entries) {
     for (const source of entry.data.sources ?? []) urls.add(source.url);
     for (const source of entry.data.evidenceSources ?? []) urls.add(source);
+    if (entry.data.methodSource) urls.add(entry.data.methodSource.split('#')[0]);
   }
   const results = [];
   for (const url of urls) results.push(await checkSource(url));

@@ -16,15 +16,16 @@ relatedPapers: ["verltool", "simplemem", "contextual-drag"]
 readNext: ["verltool", "simplemem"]
 featured: false
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://openreview.net/pdf?id=tgnbgt3Ctr"]
 summaryEn: "SEEK-SQL is a training-free multi-agent Text-to-SQL system that contrasts failed and successful execution trajectories, distills their difference into reusable natural-language schema guidelines, and retrieves those guidelines for later queries."
 summaryZh: "SEEK-SQL 是无需训练的多智能体 Text-to-SQL 系统，通过对比失败与成功执行轨迹，把差异蒸馏成可复用的自然语言模式规则，并在后续查询中检索使用。"
 problemEn: "Industrial schemas and business logic change frequently, making repeated fine-tuning expensive. Raw databases also omit domain semantics, while ordinary in-context examples do not reliably resolve ambiguous names and rules."
 problemZh: "工业数据库模式与业务逻辑频繁变化，反复微调成本很高；原始数据库还缺少领域语义，普通上下文示例也无法可靠解决歧义名称与规则。"
-methodEn: "Contrastive Self-Refinement performs backward diagnosis from syntax and execution failures, compares negative and repaired trajectories, and writes the learned distinction into a persistent guideline store. A Sniffer agent retrieves external knowledge for ambiguous queries."
-methodZh: "对比式自我修正从语法与执行失败做反向诊断，对比错误轨迹与修复轨迹，并把学到的差异写入持久规则库；Sniffer 智能体为歧义查询检索外部知识。"
+methodEn: "A Manager decomposes the question. A Selector narrows the tables and columns, a Sniffer retrieves missing business definitions when needed, and a Generator writes SQL and fixes syntax errors locally.\n\nIf the statement runs but produces a suspect result, the Manager traces each clause back to its subquestion. It sends a wrong column choice back to the Selector or an ambiguous term back to the Sniffer.\n\nThe Manager compares the failed and repaired traces to write a reusable rule, such as which key joins two tables. New questions retrieve rules by similarity to past questions; a separate buffer of recent successes demonstrates output format."
+methodZh: "管理器把问题拆成子任务，筛选器缩小表和列的范围，Sniffer 按需查找缺失的业务定义，生成器编写 SQL 并自行修正语法错误。\n\n若语句可以执行但结果可疑，管理器就逐句回溯对应的子问题。选错列时交回筛选器重新核对，业务术语含义不明确时则请 Sniffer 补查资料。\n\n管理器对照失败和修复后的轨迹，提炼出“两张表该用哪个键连接”等规则。新问题按与历史问题的相似度检索规则；另一个短期缓存保存近期成功示例，专门示范输出格式。"
+methodSource: "https://openreview.net/pdf?id=tgnbgt3Ctr#page=2"
 resultsEn: "On Spider and BIRD, the paper reports state-of-the-art performance among in-context-learning methods and lower token consumption than other multi-agent frameworks."
 resultsZh: "在 Spider 与 BIRD 上，论文报告其在上下文学习方法中达到领先性能，同时比其他多智能体框架消耗更少 token。"
 limitationsEn: "Execution success can hide semantically wrong queries, and automatically written guidelines may accumulate stale schema assumptions. External knowledge retrieval adds trust and maintenance dependencies."

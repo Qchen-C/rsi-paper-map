@@ -16,15 +16,16 @@ relatedPapers: ["world-action-verifier", "reasoning-decision-pivots", "compute-a
 readNext: ["world-action-verifier", "reasoning-decision-pivots"]
 featured: false
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://openreview.net/pdf?id=Hv5hDfbhuB"]
 summaryEn: "This study asks when an LLM verifier can improve a solver by selecting among candidate answers. Its central finding is that verifier diversity matters: cross-family verification often helps more than self-verification."
 summaryZh: "该研究考察大模型验证器何时能通过筛选候选答案来提升求解器。核心发现是验证器多样性很重要：跨模型家族验证通常比自验证更有效。"
 problemEn: "Solver–verifier systems are widely used for test-time scaling, but prior evidence concentrates on self-verification and offers little guidance on model family, size, or post-training choices."
 problemZh: "求解器—验证器系统广泛用于测试时扩展，但既有证据多集中于自验证，对模型家族、规模与后训练选择缺少指导。"
-methodEn: "The authors evaluate 37 base and post-trained models across nine logical, mathematical, symbolic, factual, and knowledge benchmarks. They introduce verifier gain to predict improvement from verifier-based rejection sampling."
-methodZh: "作者在九个逻辑、数学、符号、事实与知识基准上评估 37 个基础及后训练模型，并提出 verifier gain 指标预测验证器拒绝采样带来的收益。"
+methodEn: "A solver answers each problem; a verifier sees the problem and proposed solution and accepts or rejects it. Separate answer keys or task rules establish correctness, allowing multiple valid solutions for puzzles such as Sudoku.\n\nVerifier gain is the fraction of accepted answers that are correct minus the solver’s unfiltered accuracy. It estimates the improvement from repeated sampling until acceptance, rather than how often the verifier labels any answer correctly.\n\nThe authors group pairings into self, same-family and cross-family verification. On a subset of models they test the prediction with capped resampling, keeping the final attempt if the verifier never accepts one."
+methodZh: "求解器先作答，验证器再根据题目与解答判定接受或拒绝。研究者另用标准答案或任务规则判定真实对错，因此数独等题目可以有多个合法解。\n\n“验证器增益”用获准答案中的正确比例，减去求解器未经筛选的正确率。它估计反复采样直至获准能带来多少提升，与验证器对全部答案判对了多少次不同。\n\n作者分别考察自验证、同家族和跨家族验证。为检验预测是否可靠，他们对部分模型实际进行有次数上限的拒绝采样，始终未获准时保留最后一次作答。"
+methodSource: "https://openreview.net/pdf?id=Hv5hDfbhuB#page=3"
 resultsEn: "Cross-family verifiers generally outperform self- or same-family verification, and gains shrink as solver and verifier become more similar. Post-training weakens self-improvement but strengthens cross-family improvement; math and logic benefit most."
 resultsZh: "跨家族验证总体优于自验证或同家族验证，求解器与验证器越相似收益越小。后训练会削弱自我验证，却增强跨家族提升；数学和逻辑任务最受益。"
 limitationsEn: "Verifier gain is empirical and task-dependent, and candidate selection cannot recover an answer absent from the pool. Cross-family diversity may raise deployment cost and does not eliminate correlated errors."

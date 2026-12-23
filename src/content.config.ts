@@ -7,6 +7,7 @@ import {
   REQUIRED_FULL_TEXT_SECTIONS,
   paperSchema,
   readingPathSchema,
+  validateMethod,
 } from './lib/content-schema';
 
 export { paperSchema, readingPathSchema };
@@ -31,6 +32,7 @@ export const astroPaperSchema = z.object({
   problemZh: z.string(),
   methodEn: z.string(),
   methodZh: z.string(),
+  methodSource: z.string().optional(),
   resultsEn: z.string(),
   resultsZh: z.string(),
   limitationsEn: z.string(),
@@ -56,9 +58,12 @@ export const astroPaperSchema = z.object({
   verifiedAt: z.coerce.date(),
   evidenceSources: z.array(z.string().url()).min(1),
 }).superRefine((data, context) => {
+  for (const { path, message } of validateMethod(data)) {
+    context.addIssue({ code: 'custom', path: [path], message });
+  }
   if (data.evidenceStatus === 'metadata') return;
   const bilingualFields = [
-    'summaryEn', 'summaryZh', 'problemEn', 'problemZh', 'methodEn', 'methodZh',
+    'summaryEn', 'summaryZh', 'problemEn', 'problemZh',
     'resultsEn', 'resultsZh', 'limitationsEn', 'limitationsZh', 'whyReadEn',
     'whyReadZh', 'feedbackSource', 'updatedObject', 'updateMechanism',
     'successSignal', 'loopSummaryEn', 'loopSummaryZh',

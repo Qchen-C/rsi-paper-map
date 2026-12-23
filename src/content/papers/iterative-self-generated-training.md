@@ -16,15 +16,16 @@ relatedPapers: ["self-criteach", "self-improving-vlm-judge", "verified-synthetic
 readNext: ["self-criteach", "self-improving-vlm-judge"]
 featured: false
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://openreview.net/pdf?id=81P20Qg44P"]
 summaryEn: "A co-evolving self-critique loop trains an LLM to generate new instruction data and discriminate its quality. Iterative filtering aims to keep synthetic training from degenerating into garbage-in, garbage-out."
 summaryZh: "一个生成与评判共同演化的自我批评闭环，让 LLM 既生成新指令数据，又判断其质量；迭代筛选旨在避免合成训练陷入“垃圾进、垃圾出”。"
 problemEn: "External high-quality data is becoming scarce, but training directly on a model's unfiltered outputs can amplify mistakes and degrade both instruction following and evaluation."
 problemZh: "外部高质量数据日益稀缺，但直接用模型未经筛选的输出训练，会放大错误并损害指令遵循与评判能力。"
-methodEn: "The model generates candidate data, critiques and filters those candidates, then trains on the accepted subset. Repeating the cycle jointly improves the generator and its ability to recognize useful examples."
-methodZh: "模型先生成候选数据，再批评和筛选候选，随后用通过筛选的子集训练；重复这一周期，同时提升生成与识别优质样本的能力。"
+methodEn: "CoEvol starts with a small set of high-quality question–answer pairs. The current generator answers seed questions again. The model in its critic role learns to predict one of two source labels: seed answer or self-generated answer.\n\nFor a fresh candidate, the critic normalizes the logits of the two labels. The probability assigned to the seed label is a measure of resemblance to the reference data, not a direct check of factual correctness.\n\nOnly candidates above a confidence threshold enter supervised fine-tuning of the generator. Its new responses supply the next round’s comparison data, so the critic learns to distinguish an evolving generator from the same reference set."
+methodZh: "CoEvol 从一小批高质量问答出发，让当前生成器重答种子问题。模型扮演评判者时，接受有明确来源标签的监督，学习区分种子答案和本轮自生成答案。\n\n对新候选，评判者将两个来源标签的输出分数归一化，取属于种子数据的概率作为置信度。它衡量的是候选有多像参考数据，并不直接验证事实是否正确。\n\n只用置信度高于阈值的候选对生成器做监督微调。更新后的生成器再提供新一轮对照样本，让评判者随生成器的变化重新学习区分两种来源。"
+methodSource: "https://openreview.net/pdf?id=81P20Qg44P#page=3"
 resultsEn: "Fine-tuning Llama-3 and Qwen2.5 with the framework yields reported improvements in both instruction-following and discriminative evaluation abilities."
 resultsZh: "论文报告，用该框架微调 Llama-3 与 Qwen2.5 后，模型的指令遵循能力和判别评估能力均得到提升。"
 limitationsEn: "Self-critique can share the generator's blind spots, so filtering does not establish correctness. Iterative training also risks distribution narrowing and error reinforcement without independent audits."

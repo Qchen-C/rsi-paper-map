@@ -16,15 +16,16 @@ relatedPapers: ["test-time-self-distillation", "gasp", "interestingness-compress
 readNext: ["test-time-self-distillation", "gasp"]
 featured: true
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://openreview.net/pdf?id=GjoUJTfXiW"]
 summaryEn: "AMC-TSI learns how much test-time compute each problem deserves and which improvement operator—revision, search, or reflection—should be used. It treats allocation policy itself as a meta-learning problem."
 summaryZh: "AMC-TSI 学习每个问题应获得多少测试时算力，以及应采用修订、搜索还是反思策略；它把资源分配策略本身视为元学习问题。"
 problemEn: "Uniform test-time scaling wastes computation on easy or saturated problems and underserves difficult ones. The best self-improvement operator also varies by problem and by the current solution state."
 problemZh: "统一分配测试时算力会在简单或已饱和的问题上浪费资源，又无法充分支持困难问题；最佳自我改进操作也会随问题与当前解状态变化。"
-methodEn: "A meta-learned curriculum scheduler predicts each problem's compute-benefit curve, while an adaptive operator selects among sequential revision, process-reward-guided search, and reflective refinement. The components are jointly optimized from problem features and observed learning dynamics."
-methodZh: "元学习课程调度器预测每个问题的算力—收益曲线，自适应操作器则在顺序修订、过程奖励引导搜索与反思式细化之间选择；二者根据问题特征和已观察学习动态联合优化。"
+methodEn: "On validation problems the authors measure how accuracy changes as more compute is spent. A difficulty estimator learns from these curves to predict the potential payoff of another attempt from the problem embedding.\n\nGiven that estimate, the current solution, past attempts and remaining budget, an actor–critic policy selects revision, reflection or search. A second output allocates a fraction of the remaining compute. For search, a process reward model scores intermediate steps.\n\nDuring meta-training, the inner loop adapts all three components on problems from one task. The outer loop evaluates them on held-out problems from that task and updates their shared initialization, so the allocation rule can transfer to new tasks."
+methodZh: "作者在验证题上测量增加计算量时准确率如何变化。难度估计器从这些曲线学习，根据题目向量预测再尝试一次有多大收益，而不只判断题目难不难。\n\n策略结合这一估计、当前解答、历次尝试和剩余预算，先选直接修订、反思后重答或搜索，再决定花掉剩余算力的几成。选择搜索时，过程奖励模型给中间步骤打分。\n\n元训练的内循环在一个任务的部分题目上调整估计器、决策策略和过程奖励模型；外循环用该任务的留出题检查效果，更新三者的共同初始设置，让算力分配规则能迁移到新任务。"
+methodSource: "https://openreview.net/pdf?id=GjoUJTfXiW#page=3"
 resultsEn: "The workshop paper reports 2.3 times better compute efficiency and 18.7% higher accuracy on mathematical reasoning benchmarks than uniform allocation, alongside improved sample-complexity bounds under its assumptions."
 resultsZh: "工作坊论文报告：相较统一分配，在数学推理基准上计算效率提升 2.3 倍、准确率提高 18.7%，并在其假设下获得更优的样本复杂度界。"
 limitationsEn: "The gains depend on meta-training distributions, difficulty prediction, and available improvement operators. A scheduler trained on mathematical reasoning may misallocate compute on new domains or under changing inference costs."

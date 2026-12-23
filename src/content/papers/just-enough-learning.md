@@ -16,15 +16,16 @@ relatedPapers: ["scaling-law-discovery", "power-system-evolution", "unrolled-pol
 readNext: ["scaling-law-discovery", "unrolled-policy-iteration"]
 featured: false
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://openreview.net/pdf?id=kKWSQsYgpa"]
 summaryEn: "JEL learns a small controller that observes a training run and multiplicatively adjusts learning rate and weight decay on top of a strong optimizer. Its one-time reinforcement-learning cost is amortized across later deployments."
 summaryZh: "JEL 学习一个小型控制器，观察训练进度并在强基础优化器之上乘法调整学习率与权重衰减；其一次性强化学习成本可由后续多次部署摊销。"
 problemEn: "Every new model or dataset can require a costly hyperparameter sweep, even though useful scheduling patterns recur across training trajectories."
 problemZh: "每个新模型或数据集都可能需要昂贵的超参数扫描，尽管训练轨迹中有效的调度规律会反复出现。"
-methodEn: "At fixed intervals a compact policy reads training statistics and outputs corrections to optimizer settings. A modified GRPO objective removes length and per-group variance normalizations that would bias this control signal."
-methodZh: "在固定间隔，小型策略读取训练统计并输出优化器设置的修正；修改后的 GRPO 去掉长度与组内方差归一化，以避免控制信号产生偏差。"
+methodEn: "JEL treats a truncated model-training run as one reinforcement learning episode. Every 50 optimizer steps, a small controller reads training progress and chooses two multipliers for the base optimizer’s learning rate and weight decay over the next interval.\n\nA fixed probe set, excluded from gradient updates, measures loss improvement. This rewards schedules that improve performance on held-out examples rather than simply driving down the current minibatch loss.\n\nThe controller learns from relative returns across runs using a GRPO variant without trajectory-length or within-group variance normalization. The trained controller can then adjust new runs while the base optimizer still computes the weight updates."
+methodZh: "JEL 把一段截短的模型训练当作一次强化学习回合。每隔 50 个优化步，小型控制器读取训练进度，输出两个乘数，分别调整下一段的学习率和权重衰减。\n\n用一组固定且不参与梯度更新的样本测量损失下降幅度。这样，调度策略得到的奖励取决于留出样本上的改善，而不只是当前训练批次的损失。\n\n控制器用改进版 GRPO 比较多次运行的相对回报，去掉轨迹长度和组内方差归一化。学到的控制器可复用于新训练，具体权重更新仍由基础优化器计算。"
+methodSource: "https://openreview.net/pdf?id=kKWSQsYgpa#page=2"
 resultsEn: "On transformer pretraining, JEL improves validation performance 2.5% over schedule-free optimizers at equal compute. Controller training costs about 5.6 runs and reaches within 8% of an extensive manual-search upper bound."
 resultsZh: "在 Transformer 预训练中，JEL 在相同计算量下比无调度优化器的验证表现高 2.5%；控制器训练约需 5.6 次训练成本，达到大规模人工搜索上界的 8% 以内。"
 limitationsEn: "Savings depend on reusing the controller enough times to amortize training. Transfer across architectures, scales, and data regimes may fail, and poor interventions can irreversibly damage a run."

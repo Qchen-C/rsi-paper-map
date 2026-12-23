@@ -16,15 +16,16 @@ relatedPapers: ["pld-residual-rl", "self-directed-robot-learning", "mimicagent"]
 readNext: ["self-directed-robot-learning", "mimicagent"]
 featured: false
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://openreview.net/pdf?id=9m4kM3bK2b", "https://arxiv.org/abs/2509.19301", "https://residual-offpolicy-rl.github.io/"]
 summaryEn: "ResFiT keeps a behavior-cloned controller as a black-box base and learns small action corrections with sample-efficient off-policy reinforcement learning. It targets practical real-world improvement using only sparse binary rewards."
 summaryZh: "ResFiT 把行为克隆控制器保留为黑盒基础策略，再用样本高效的离策略强化学习学习小幅动作修正；它旨在只依赖稀疏二元奖励实现真实机器人上的实用改进。"
 problemEn: "Behavior cloning inherits demonstrator errors and saturates with more offline data, but replacing it with online RL is unsafe and sample-inefficient for long-horizon, high-DoF robots."
 problemZh: "行为克隆会继承示范者误差，增加离线数据后也会饱和；但对长时程、高自由度机器人直接改用在线强化学习既不安全又低效。"
-methodEn: "A lightweight residual policy adds per-step corrections to actions from a frozen BC policy. Off-policy learning reuses robot experience efficiently, while the base controller supplies competent behavior and makes sparse success rewards usable."
-methodZh: "轻量残差策略对冻结的行为克隆策略动作逐步修正；离策略学习高效复用机器人经验，基础控制器则提供可用行为，使稀疏成功奖励也能发挥作用。"
+methodEn: "ResFiT trains a controller by behavior cloning from successful demonstrations, then freezes it. While the controller proposes a sequence of actions, a smaller policy reads the latest observation and the current proposed action to predict a per-step correction.\n\nThe robot executes the proposed action plus the correction. A critic ensemble estimates the value of that combined action, using three-step returns to carry a sparse success signal back to earlier decisions.\n\nEach batch mixes equal numbers of demonstration and online transitions. Several updates reuse each new interaction, and the residual policy updates less often than the critics. The original controller stays in the loop rather than having to learn the corrections itself."
+methodZh: "ResFiT 用成功示范训练行为克隆控制器，随后冻结它。基础控制器一次提出一串动作，小型残差策略则在每一步读取最新观测和当步建议动作，预测该修正多少。\n\n机器人执行原动作与修正量之和。多个价值网络共同评估这个实际动作，并利用三步回报把稀疏的成功信号传给更早的决策。\n\n每批数据一半来自原始示范，一半来自在线交互。一次新交互可供多次训练，残差策略的更新频率低于价值网络。基础控制器始终参与决策，本身无需重新学习这些修正。"
+methodSource: "https://arxiv.org/pdf/2509.19301v2#page=3"
 resultsEn: "The paper reports improvements across vision-based manipulation tasks in simulation and the real world, including successful on-robot RL for a 29-DoF wheeled humanoid with dexterous hands."
 resultsZh: "论文报告该方法在仿真和真实环境的多项视觉操控任务上取得提升，并在配有灵巧手的 29 自由度轮式人形机器人上成功开展真实强化学习。"
 limitationsEn: "Residual corrections depend on a reasonably capable base policy and safe exploration boundaries. Sparse success signals can still be inefficient, and the reported hardware setup is specialized and costly to reproduce."

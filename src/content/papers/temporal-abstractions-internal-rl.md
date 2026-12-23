@@ -16,15 +16,16 @@ relatedPapers: ["generative-recursive-reasoning", "unrolled-policy-iteration", "
 readNext: ["unrolled-policy-iteration", "generative-recursive-reasoning"]
 featured: false
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://openreview.net/pdf?id=5UbKomO77O", "https://arxiv.org/abs/2512.20605"]
 summaryEn: "A higher-order sequence model learns latent controllers that steer a base autoregressive model's residual activations over many steps. Reinforcing these internal actions yields temporal abstractions with learned stopping rules."
 summaryZh: "一个高阶序列模型学习潜在控制器，在多步范围内操纵基础自回归模型的残差激活；强化这些内部动作会形成带学习终止条件的时间抽象。"
 problemEn: "Token-by-token or primitive-action exploration is inefficient under sparse rewards because useful behavior may require coordinated decisions over long horizons."
 problemZh: "在稀疏奖励下，逐 token 或逐原始动作探索效率很低，因为有用行为往往需要跨长时程协调多个决策。"
-methodEn: "A non-causal higher-order model compresses chunks of activation sequences into internal controllers. Internal RL selects and reinforces controllers whose execution produces meaningful multi-step behavior before a learned termination event."
-methodZh: "非因果高阶模型把成段激活序列压缩为内部控制器；内部强化学习选择并强化这些控制器，使其在学习到的终止事件前执行有意义的多步行为。"
+methodEn: "After pretraining an autoregressive action model, the authors freeze it. A noncausal encoder reads the full sequence of internal activations during training and learns compact controller codes without labels marking the start and end of subgoals.\n\nA decoder maps each code to a controller that modifies the base model’s intermediate activations. The same code steers successive actions until a learned switch signals that a new controller is needed.\n\nFor reinforcement learning, a policy using only past and current activations replaces the encoder. Rewards accumulate while a code is active. Only the policy choosing codes is trained, so it assigns credit to a sequence of actions rather than each move separately."
+methodZh: "自回归动作模型预训练完成后，作者冻结其参数。训练时，非因果编码器可以查看整段内部激活序列，在没有子目标起止标注的情况下学出紧凑的控制器编码。\n\n解码器将编码映射成控制器，改变底座模型的中间层激活。同一个编码持续引导多个动作，直到学得的切换模块发出更换控制器的信号。\n\n进入强化学习阶段，只能看到过去与当前激活的策略取代原编码器。系统累加一个编码生效期间的奖励，仅更新负责选编码的策略，从而把一段连续行为当成一个决策来分配功劳。"
+methodSource: "https://arxiv.org/pdf/2512.20605v2#page=5"
 resultsEn: "On hierarchical grid-world and MuJoCo tasks, learned controllers compose into long-timescale behaviors and enable sparse-reward learning where standard RL fine-tuning fails."
 resultsZh: "在分层网格世界与 MuJoCo 任务上，学习到的控制器可组合成长时间尺度行为，并能在标准强化微调失败的稀疏奖励场景中完成学习。"
 limitationsEn: "Evidence comes from controlled embodied tasks rather than language-scale agents. The approach introduces an extra model and assumes access to internal activations, which limits black-box applicability."

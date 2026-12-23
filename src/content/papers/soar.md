@@ -16,15 +16,16 @@ relatedPapers: ["adaptive-meta-curriculum", "language-self-play", "gasp"]
 readNext: ["adaptive-meta-curriculum", "language-self-play"]
 featured: false
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://arxiv.org/abs/2601.18778"]
 summaryEn: "SOAR uses a teacher copy of a model to invent stepping-stone problems for a student copy. The teacher is rewarded by measured student improvement on hard target problems, enabling a grounded automated curriculum at the edge of current capability."
 summaryZh: "SOAR 让模型的教师副本为学生副本发明铺垫题，并按照学生在困难目标题上的实际进步奖励教师，从而在当前能力边缘形成有落地信号的自动课程。"
 problemEn: "Reinforcement learning stalls when the model initially solves almost none of the target problems, leaving sparse binary rewards and no useful gradient for improvement."
 problemZh: "当模型一开始几乎解不出目标题时，强化学习只有极稀疏的二元奖励，缺乏可用改进信号，容易停滞。"
-methodEn: "A bi-level meta-RL loop has a teacher propose synthetic problems, a student learn from them, and the teacher receive reward based on the student's improvement on a small set of hard targets rather than on intrinsic novelty proxies."
-methodZh: "双层元强化学习闭环中，教师生成合成题，学生据此学习；教师获得的奖励来自学生在一小组困难目标题上的实际进步，而非内在新颖度代理。"
+methodEn: "SOAR initializes a teacher and a student from the same model. Without seeing the hard target questions, the teacher generates several batches of practice questions and proposed answers. The system does not assume these answers can be verified independently.\n\nEach batch trains a fresh copy of the same baseline student for ten reinforcement learning steps. The teacher’s reward for that batch is the change in accuracy on sampled hard training questions relative to the untrained copy.\n\nAll examples in a batch share that reward. The teacher learns to propose more useful batches, and when its moving average reward crosses a threshold, the best student replaces the baseline for future comparisons."
+methodZh: "SOAR 从同一模型复制出教师和学生。教师看不到目标问题，只能自行编写多批练习题及参考答案。系统并不假设这些参考答案都能独立验证。\n\n每批练习都从同一个基准学生出发，单独进行十步强化学习。随后在抽取的真实高难训练题上测试，以训练后相对训练前的准确率变化作为该批练习给教师带来的奖励。\n\n同批题目共享这一奖励，教师据此调整出题策略。当教师奖励的滑动平均值超过阈值时，表现最好的学生接替原有基准。下一轮衡量的是新练习能否让这个更强的学生继续进步。"
+methodSource: "https://arxiv.org/pdf/2601.18778v3#page=4"
 resultsEn: "On the hardest mathematical subsets, where initial pass rate is 0 out of 128 attempts, SOAR unlocks learning. Grounded progress rewards avoid instability and diversity collapse better than intrinsic rewards, and useful problems need not have correct teacher solutions."
 resultsZh: "在初始 128 次尝试全失败的最难数学子集上，SOAR 仍能启动学习。以真实进步为奖励比内在奖励更能避免不稳定与多样性坍缩，而且教师不必会正确解答自己提出的题。"
 limitationsEn: "Bi-level training is computationally expensive, evidence centers on mathematical benchmarks, and optimizing a small hard set can overfit its notion of progress. A teacher can generate useful structure without guaranteeing safe or correct content."

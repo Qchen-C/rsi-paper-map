@@ -12,6 +12,8 @@ const papers: PaperIndexItem[] = [
     keywords: ['self-play', 'tools'],
     summaryEn: 'Agents improve through generated tasks.',
     summaryZh: '代理通过生成任务进行改进。',
+    methodEn: 'Score answer agreement.',
+    methodZh: '比较答案一致率。',
     themes: ['agents', 'self-play'],
     evidenceStatus: 'full-text-checked',
     difficulty: 'intermediate',
@@ -29,6 +31,8 @@ const papers: PaperIndexItem[] = [
     keywords: ['memory', 'continual learning'],
     summaryEn: 'Meta-learning searches for memory designs.',
     summaryZh: '元学习搜索能够持续学习的记忆设计。',
+    methodEn: 'Search memory designs.',
+    methodZh: '搜索记忆结构。',
     themes: ['memory'],
     evidenceStatus: 'full-text-checked',
     difficulty: 'advanced',
@@ -46,6 +50,8 @@ const papers: PaperIndexItem[] = [
     keywords: ['memory'],
     summaryEn: 'A compact agent memory architecture.',
     summaryZh: '一种紧凑的代理记忆架构。',
+    methodEn: 'Compress memory.',
+    methodZh: '压缩记忆。',
     themes: ['memory'],
     evidenceStatus: 'abstract-checked',
     difficulty: 'entry',
@@ -62,6 +68,11 @@ describe('filterPapers', () => {
     assert.deepEqual(filterPapers(papers, { query: 'AGENT0' }).map((paper) => paper.id), ['agent0']);
     assert.deepEqual(filterPapers(papers, { query: '持续 学习' }).map((paper) => paper.id), ['agentic-memory']);
     assert.deepEqual(filterPapers(papers, { query: 'SELF—PLAY' }).map((paper) => paper.id), ['agent0']);
+  });
+
+  it('finds details that appear only in the bilingual methods', () => {
+    assert.deepEqual(filterPapers(papers, { query: '答案一致率' }).map((paper) => paper.id), ['agent0']);
+    assert.deepEqual(filterPapers(papers, { query: 'compress memory' }).map((paper) => paper.id), ['simplemem']);
   });
 
   it('uses OR within groups and AND between groups', () => {

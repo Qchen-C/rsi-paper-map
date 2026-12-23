@@ -16,15 +16,16 @@ relatedPapers: ["llm-fe", "ace-code-evolution", "simple-code-evolution-baselines
 readNext: ["llm-fe", "code-agent-reward-hacking"]
 featured: false
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://openreview.net/pdf?id=KCcpSuocz0", "https://arxiv.org/abs/2602.12612", "https://github.com/Sein-Kim/self_evolverec"]
 summaryEn: "Self-EvolveRec evolves recommender-system code with directional feedback rather than a scalar score alone. A user simulator explains preference failures, a diagnosis tool checks internals, and the diagnosis criteria co-evolve with the model."
 summaryZh: "Self-EvolveRec 不只依赖标量分数，而用方向性反馈演化推荐系统代码。用户模拟器解释偏好失败，诊断工具检查内部行为，诊断标准还会与模型共同演化。"
 problemEn: "NAS searches a fixed human-defined space, while open code evolution guided only by NDCG or hit rate says little about why a design failed or what to change next."
 problemZh: "NAS 受限于人工定义搜索空间，而仅由 NDCG 或命中率指导的开放代码演化，无法说明设计为何失败、下一步应改什么。"
-methodEn: "Candidate recommender code is evaluated by ranking metrics, qualitative user-simulator critiques, and quantitative internal diagnostics. The LLM revises code from this combined feedback, while diagnostic rules are updated as architectures change."
-methodZh: "候选推荐代码同时接受排序指标、用户模拟器定性批评与内部定量诊断；大模型据此修改代码，诊断规则也随架构变化而更新。"
+methodEn: "Self-EvolveRec selects a recommender from an archive and measures its ranking quality. Simulated users critique their recommendation lists in light of their interaction histories and preferences. The system pools these reports to identify recurring complaints.\n\nA diagnostic tool examines the model itself. For example, high cosine similarity between item embeddings suggests collapse, while a small score gap between observed items and sampled negatives suggests poor discrimination.\n\nAn LLM uses both reports to search for relevant research, plan code changes and archive runnable variants. It also revises the diagnostics as the architecture changes: a complaint about repetition can become a diversity check on the top-ranked items."
+methodZh: "Self-EvolveRec 从历史版本中选出一个推荐系统，评估排序质量。模拟用户结合交互历史和偏好评议各自的推荐列表，系统汇总多人的意见，找出反复出现的问题。\n\n诊断工具从模型内部寻找证据。例如，物品向量间的余弦相似度过高提示表征可能坍缩；已交互物品与随机负样本的分差过小，则说明模型难以区分两者。\n\n大模型依据两份报告检索相关研究、规划代码修改，并将能运行的新版本存档。诊断工具也随架构更新，例如把“推荐太重复”转化为对榜单前几项的多样性检查。"
+methodSource: "https://arxiv.org/pdf/2602.12612v3#page=3"
 resultsEn: "Experiments report significant gains over state-of-the-art NAS and LLM code-evolution baselines in both recommendation performance and simulated user satisfaction."
 resultsZh: "实验报告该方法在推荐性能和模拟用户满意度上均显著优于先进 NAS 与大模型代码演化基线。"
 limitationsEn: "A simulated user's preferences may not represent real people, and co-evolving evaluators can drift with the artifact they judge. Production recommenders also face fairness, feedback-loop, and online-system constraints absent from offline tests."

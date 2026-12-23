@@ -16,15 +16,16 @@ relatedPapers: ["test-time-self-distillation", "attwarp", "agent0-vl"]
 readNext: ["test-time-self-distillation", "attwarp"]
 featured: false
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://openreview.net/pdf?id=ucRjPd9HVU", "https://arxiv.org/abs/2601.22231"]
 summaryEn: "A multi-step diffusion depth model teaches a one-step student using its own latent representations, then its heavy decoder is distilled into a lightweight head. The result preserves accuracy while sharply reducing inference."
 summaryZh: "多步扩散深度模型利用自身潜在表示教授单步学生，再把厚重解码器蒸馏成轻量头，从而在保持精度的同时显著减少推理开销。"
 problemEn: "Diffusion video-depth models are accurate and temporally stable but iterative denoising and VAE decoding are too slow for real-time autonomous or dynamic settings."
 problemZh: "扩散视频深度模型准确且时间一致，但迭代去噪与 VAE 解码过慢，难以用于实时自主或动态场景。"
-methodEn: "Stage one distills the multi-step U-Net into one denoising step with score matching and latent-gradient matching. Stage two aligns features and pixels to replace the VAE decoder with a lightweight prediction head."
-methodZh: "第一阶段用分数匹配与潜在梯度匹配，把多步 U-Net 蒸馏为一步去噪；第二阶段通过特征与像素对齐，用轻量预测头替代 VAE 解码器。"
+methodEn: "A frozen DepthCrafter teacher runs several denoising steps on an RGB video and saves the resulting depth latent. These teacher outputs provide supervision without measured depth maps, while a student initialized from the teacher predicts a latent in one step.\n\nThe student receives a distribution-matching signal from score estimates. A second loss compares horizontal, vertical and temporal differences in its latent with the teacher’s, so matching individual frames alone is not enough.\n\nThe authors then freeze the original VAE decoder and give it and a lightweight head the same latent. They train the head to reproduce intermediate decoder features and final depth pixels, replacing the large decoder at inference."
+methodZh: "冻结的 DepthCrafter 教师模型对彩色视频做多步去噪，保存深度潜表示作为监督，无需实测深度图。学生从教师权重出发，学习一步预测这份表示。\n\n学生根据分数估计得到分布匹配信号。另一项损失逐一比较师生潜表示沿水平、垂直和时间三个方向的差分，因此只让单帧深度接近还不够，帧间变化也要一致。\n\n接着冻结原有的 VAE 解码器，让它与轻量预测头读取同一份潜表示。训练预测头同时复现解码器的中间特征和最终逐像素深度，推理时便可替换大型解码器。"
+methodSource: "https://openreview.net/pdf?id=ucRjPd9HVU#page=2"
 resultsEn: "The distilled models match the original DepthCrafter's accuracy while reducing U-Net inference time by up to 3× and decoder time by up to 20×, without external ground-truth depth labels."
 resultsZh: "蒸馏模型在无需外部深度真值的情况下匹配原始 DepthCrafter 精度，同时将 U-Net 推理时间最多缩短 3 倍、解码时间最多缩短 20 倍。"
 limitationsEn: "Matching benchmark accuracy does not guarantee identical temporal failure behavior, and compression is tied to a specific teacher family. The student cannot surpass blind spots absent from teacher supervision."

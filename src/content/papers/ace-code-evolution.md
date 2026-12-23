@@ -16,15 +16,16 @@ relatedPapers: ["agent0", "test-time-self-distillation", "contextual-drag"]
 readNext: ["test-time-self-distillation", "agent0"]
 featured: true
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://arxiv.org/abs/2605.16299", "https://openreview.net/pdf?id=ecKAmz5vlO"]
 summaryEn: "ACE makes a single language model alternate between program solver and adversarial test generator. Instead of merely confirming solutions, the adversary actively searches for inputs that trigger runtime errors, exceptions, or non-termination, turning execution into a scalable training signal."
 summaryZh: "ACE 让同一个语言模型在程序求解器与对抗测试生成器之间交替。对抗方不只确认答案，而是主动寻找会触发运行时错误、异常或不终止的输入，把程序执行转成可扩展训练信号。"
 problemEn: "As code solvers improve, ordinary verifier-generated tests increasingly confirm already-correct behavior and fail to expose the remaining rare failure modes. Annotated reference solutions and external reward models also limit scalable self-improvement."
 problemZh: "随着代码求解器变强，普通验证器生成的测试越来越多地只是确认已有正确行为，难以发现剩余的稀有失败模式；人工标注参考解与外部奖励模型也限制了自我改进的规模。"
-methodEn: "The model generates candidate programs, produces adversarial unit-test inputs, executes them, and uses the outcomes to select robust programs for supervised fine-tuning. Execution-derived preferences optimize the adversary with Kahneman–Tversky Optimization, without ground-truth code or an external reward model."
-methodZh: "模型先生成候选程序，再生成对抗单元测试输入并实际执行；通过结果筛选稳健程序做监督微调，同时用执行产生的偏好通过 Kahneman–Tversky Optimization 优化对抗方，全程不需要真值代码或外部奖励模型。"
+methodEn: "For each programming problem, the same model plays two roles. The solver samples several programs; the adversary supplies additional test inputs without expected outputs. A sandbox runs each program against both the supplied tests and the generated ones.\n\nRead the execution table by row to train the solver. Supplied tests require the correct output, whereas generated tests only check normal termination. Filter on both rates, rank the survivors by a weighted score and use the top programs for supervised fine-tuning.\n\nRead the same table by column to train the adversary. An input that separates programs that fail from those that finish is preferred; one that all pass is disfavored. All-fail cases are discarded as ambiguous. KTO learns these preferences before the next round."
+methodZh: "面对同一道编程题，模型分饰两角：求解器写出多个候选程序，对抗方只出额外的测试输入，不猜标准输出。沙箱把每个程序在题目自带测试和新增测试上各跑一遍，得到一张执行表。\n\n按行看程序：自带测试要求输出正确，新增测试只看能否正常结束。两项通过率分别过线后再加权排序，选靠前的程序对求解器做监督微调。\n\n按列看测试：能让部分程序失败、部分正常结束的输入记为正例，全部通过的记为负例；全部失败可能是输入有问题，直接丢弃。模型用 KTO 学习这组偏好，再进入下一轮出题和求解。"
+methodSource: "https://arxiv.org/pdf/2605.16299v2#page=3"
 resultsEn: "On CodeContests, MBPP, and LiveCodeBench, the abstract reports consistent improvements over strong solver–verifier baselines, including three to seven percentage-point absolute gains in pass@1 and larger gains out of distribution."
 resultsZh: "在 CodeContests、MBPP 与 LiveCodeBench 上，摘要报告 ACE 持续优于强 solver–verifier 基线，pass@1 绝对提升 3–7 个百分点，并在分布外基准上获得更大增益。"
 limitationsEn: "Execution catches observable program failures but may miss semantic errors that weak tests do not trigger. Adversarial test generation can also overfit benchmark interfaces or prioritize crashes over deeper specification violations."

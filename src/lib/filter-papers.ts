@@ -35,6 +35,8 @@ export function filterPapers(papers: readonly PaperIndexItem[], filters: PaperFi
       ...paper.keywords,
       paper.summaryEn,
       paper.summaryZh,
+      paper.methodEn,
+      paper.methodZh,
     ].join(' '));
 
     return queryTokens.every((token) => haystack.includes(token))

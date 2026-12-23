@@ -16,15 +16,16 @@ relatedPapers: ["growing-to-looping", "tiny-autoregressive-recursive-models", "u
 readNext: ["growing-to-looping", "tiny-autoregressive-recursive-models"]
 featured: false
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://openreview.net/pdf?id=Enqas0eZF6", "https://arxiv.org/abs/2512.08819"]
 summaryEn: "The paper explains why gradually adding Transformer layers can improve reasoning and efficiency. Middle-stacking growth makes later depth contribute more and encourages distinct, partly permutable computational blocks."
 summaryZh: "论文解释了为何训练中逐步增加 Transformer 层数能提升推理与效率。中部堆叠式增长让后半层发挥更大作用，并形成相对独立、部分可置换的计算模块。"
 problemEn: "In conventionally trained pre-layernorm Transformers, later layers can contribute little to the final output—the curse of depth—yet prior depth-growth gains lacked a mechanistic explanation."
 problemZh: "常规训练的 pre-layernorm Transformer 中，后半层对最终输出贡献可能很小，即“深度诅咒”；但此前深度增长为何有效缺少机制解释。"
-methodEn: "Depth-wise interventions and residual-stream analyses compare standard training with MIDAS-style gradual middle stacking. The authors also propose a lightweight growth modification and study layer permutation and block structure."
-methodZh: "论文通过逐层干预与残差流分析，对比常规训练和 MIDAS 式渐进中部堆叠，并提出轻量改进，研究层置换与模块结构。"
+methodEn: "The authors compare training at full depth from the start with adding layers in stages. MIDAS duplicates a whole middle block; LIDAS copies a window centered on the middle layer, which can straddle a block boundary. Copies inherit optimizer state but can subsequently diverge.\n\nTo see when predictions take shape, the team fits a small readout at each layer. They compare early-exit accuracy and overlap with the final model’s five most likely tokens. This measures how much the late layers still change the answer.\n\nThe authors swap blocks, reverse short runs of layers and remove individual contributions. Comparing the damage with the size and direction of each attention update relative to the residual stream tests whether whole blocks are interchangeable even when their internal order matters."
+methodZh: "作者对比从一开始就按完整深度训练与分阶段加层。MIDAS 复制整个中部层块；LIDAS 以中间层为中心选取连续几层，允许跨越原有层块边界。复制时带上优化器状态，此后新旧层可以各自学习。\n\n为了定位预测从哪一层开始成形，研究者给每层训练一个小型读出器，测量提前退出时的准确率，以及概率最高的五个词元与最终预测的重合程度。这样可以看出后半段网络还在多大程度上改变答案。\n\n研究者交换整块、颠倒连续几层的顺序，或移除单层贡献，再对照性能损失与各层注意力输出相对残差流的大小和方向，检验整块能否互换、块内次序又是否重要。"
+methodSource: "https://arxiv.org/pdf/2512.08819v1#page=3"
 resultsEn: "Depth-grown models use their full depth more effectively, alter residual representations, and form structured computational blocks. The proposed modification further improves downstream reasoning while retaining training-efficiency benefits."
 resultsZh: "深度增长模型更充分利用全部层数，改变残差表示，并形成结构化计算模块；提出的改进还进一步提升下游推理，同时保留训练效率优势。"
 limitationsEn: "Mechanistic observations come from selected model sizes, architectures, and datasets. Growth schedule adds its own hyperparameters, and permutability does not prove a block implements a clean human-interpretable algorithm."

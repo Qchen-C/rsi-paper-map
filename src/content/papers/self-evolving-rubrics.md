@@ -16,15 +16,16 @@ relatedPapers: ["evopresent", "test-time-self-distillation", "agent0"]
 readNext: ["evopresent", "test-time-self-distillation"]
 featured: true
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://openreview.net/pdf?id=aA2PXFH2Cp", "https://arxiv.org/abs/2605.03871"]
 summaryEn: "The work trains a language model to generate instance-specific rubrics that are useful because they discriminate preferred from dispreferred responses, not merely because they sound plausible. The rubric generator and answer policy can then improve through alternating updates."
 summaryZh: "该工作训练语言模型生成实例级评分细则，其价值不在于“听起来合理”，而在于确实能区分更好与更差的回答；评分细则生成器与回答策略随后通过交替更新共同改进。"
 problemEn: "Prompted rubrics often state generic virtues without producing reliable preference rankings. External judges, human labels, and fixed scalar reward models also impose cost, dependency, or capability ceilings on open-ended RL."
 problemZh: "提示生成的评分细则常只罗列泛化美德，却不能可靠地区分偏好；外部裁判、人类标签与固定标量奖励模型也会给开放式 RL 带来成本、依赖或能力上限。"
-methodEn: "A rubric generator receives a binary policy-gradient reward when its criteria help a frozen judge rank a preference pair correctly. Sequential training freezes the learned rubric model before policy RL; co-evolving training alternates rubric and policy updates, using temporal contrasts with earlier policy outputs to create preferences."
-methodZh: "当生成的标准帮助冻结裁判正确排序偏好对时，评分细则生成器获得二元策略梯度奖励。顺序训练先学细则再冻结；协同进化则交替更新细则与策略，并用当前策略和历史策略输出的时间对比构造偏好。"
+methodEn: "For each question, a generator writes several candidate rubrics. A frozen judge applies each rubric to both answers in a preference pair. A useful rubric makes the preferred answer score higher under the same judge.\n\nThe workshop version rewards a correct ordering with a binary signal. The expanded EvoLM version instead combines the score margin with a format check, then uses GRPO to reinforce rubrics that outperform others for that question.\n\nThe answer policy learns from the judge’s rubric-based scores. In alternating training, the policy then supplies fresh comparisons to improve the rubrics: for instance, a newer answer is provisionally preferred over an older one to the same question."
+methodZh: "生成器为每道题写出多套评分细则。参数冻结的裁判按同一套细则分别给两份答案打分。若偏好对中更受认可的答案得分更高，说明细则能帮助裁判辨别质量。\n\n研讨会版本用排序是否正确给出二元奖励。扩展版 EvoLM 改用两份答案的分差与格式检查结果，再用 GRPO 强化同一题下相对更有效的细则。\n\n作答策略以裁判按细则给出的分数为奖励。交替训练时，更新后的策略又为细则生成器提供新的对比样本。例如，把同一题的新旧答案配成一对，暂将新版视为较优答案。"
+methodSource: "https://arxiv.org/pdf/2605.03871v1#page=3"
 resultsEn: "The workshop abstract reports substantial gains over prompted rubrics across nine instruction-following benchmarks. In the expanded EvoLM version, the authors report rubrics that beat GPT-4.1 on RewardBench-2 by 25.7% and a co-trained policy reaching 69.3% average on OLMo3-Adapt."
 resultsZh: "工作坊摘要报告该方法在九个指令遵循基准上显著优于提示式评分细则。扩展后的 EvoLM 版本报告：生成细则在 RewardBench-2 上超过 GPT-4.1 25.7%，协同训练策略在 OLMo3-Adapt 上平均达到 69.3%。"
 limitationsEn: "The method still relies on a judge to turn rubrics into scores, so judge bias and rubric-level reward hacking remain possible. Temporal preferences assume newer policy outputs are informative contrasts rather than uniformly better answers."

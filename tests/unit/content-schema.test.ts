@@ -8,6 +8,17 @@ describe('paperSchema', () => {
     assert.equal(paperSchema.safeParse(validPaper).success, true);
   });
 
+  it('requires three complete points per language and a primary source for reviewed methods', () => {
+    for (const overrides of [
+      { methodEn: 'One.\n\nTwo.' },
+      { methodZh: '一。\n\n  \n\n三。' },
+      { methodSource: undefined },
+      { methodSource: 'not a URL' },
+    ]) {
+      assert.equal(paperSchema.safeParse({ ...validPaper, ...overrides }).success, false);
+    }
+  });
+
   it('rejects a full-text claim without all required checked sections', () => {
     const result = paperSchema.safeParse({
       ...validPaper,

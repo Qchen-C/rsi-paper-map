@@ -16,15 +16,16 @@ relatedPapers: ["agent0", "parametric-skill-transfer", "contextual-drag"]
 readNext: ["parametric-skill-transfer", "contextual-drag"]
 featured: false
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://openreview.net/pdf/4af643da5c4ff961f1a03f306f56a025ab65e84b.pdf", "https://fed-agent.github.io/"]
 summaryEn: "FedAgent applies federated averaging to reinforcement learning for LLM agents: clients collect local interaction trajectories, update a shared policy locally, and exchange model parameters rather than raw user data."
 summaryZh: "FedAgent 把联邦平均用于 LLM 智能体强化学习：各客户端在本地收集交互轨迹并更新共享策略，只交换模型参数而不上传原始用户数据。"
 problemEn: "Centralized agent training requires sensitive task queries and interaction trajectories to be collected in one place. Existing federated-learning assumptions do not directly cover language actions, long trajectories, or heterogeneous agent tasks."
 problemZh: "集中式智能体训练要求把敏感任务查询与交互轨迹汇集到一处；已有联邦学习假设又不能直接覆盖语言动作、长轨迹与异构智能体任务。"
-methodEn: "The server broadcasts a policy, selected clients perform local policy-gradient updates, and the server averages returned parameters. FedAgentGym evaluates four LLM-agent variants on WebShop and ALFWorld under controlled preference, coverage, and hardness heterogeneity."
-methodZh: "服务器下发策略，选中的客户端执行本地策略梯度更新，再由服务器平均返回参数。FedAgentGym 使用四种 LLM 智能体，在 WebShop 与 ALFWorld 上控制偏好、覆盖范围和难度异质性。"
+methodEn: "Each communication round starts with the server sampling clients and sending them the same language policy. Each client runs the agent on local instructions, collecting sequences of actions, environment responses and rewards.\n\nClients take several policy-gradient steps on these interactions and return the updated parameters. The server averages the participating models to initialize the next round; instructions and interaction histories stay on the clients.\n\nFedAgentGym partitions WebShop and ALFWorld tasks to vary client preferences, the range of tasks each sees and task difficulty separately. Comparisons with local-only and pooled training isolate how each difference affects collaboration."
+methodZh: "每轮通信开始时，服务器抽取部分客户端，下发同一份语言模型策略。各端让智能体执行本地指令，记录连续动作、环境回应及奖励。\n\n客户端用这些交互做若干步策略梯度更新，只传回更新后的参数。服务器对本轮参与者的模型取平均，作为下一轮的起点。用户指令和交互轨迹留在本地。\n\nFedAgentGym 对 WebShop 和 ALFWorld 的任务重新分组，分别改变各端偏好的任务类型、能接触的任务范围和任务难度，再与纯本地训练和集中训练对照。"
+methodSource: "https://openreview.net/pdf/d43cad19d1463cd2a3722d9d21013d53980bc2d5.pdf#page=2"
 resultsEn: "The workshop paper reports that FedAgent consistently beats local-only training, approaches centralized training, and remains robust across the studied task-distribution heterogeneities without sharing raw local data."
 resultsZh: "工作坊论文报告 FedAgent 持续优于纯本地训练、接近集中式训练，并在所研究的任务分布异质性下保持稳健，同时不共享原始本地数据。"
 limitationsEn: "Parameter sharing is not a complete privacy guarantee without secure aggregation or differential privacy. Communication cost, malicious clients, and environment-level heterogeneity can still destabilize federated agent learning."

@@ -16,15 +16,16 @@ relatedPapers: ["self-directed-robot-learning", "rftf-temporal-feedback", "world
 readNext: ["self-directed-robot-learning", "rftf-temporal-feedback"]
 featured: false
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://openreview.net/pdf?id=8I0n20ufAy", "https://arxiv.org/abs/2509.21543", "https://markli1hoshipu.github.io/Plan_LLM/"]
 summaryEn: "Self-CriTeach makes an LLM's self-written symbolic planning domains do two jobs: generate scalable planning supervision and provide structured rewards for later reinforcement learning."
 summaryZh: "Self-CriTeach 让大模型自行编写的符号规划领域承担两项工作：规模化生成规划监督数据，并为后续强化学习提供结构化奖励。"
 problemEn: "Robotic reasoning traces are expensive to annotate, hand-designed rewards are brittle, and generated planning domains are usually treated only as utilities rather than reusable supervision."
 problemZh: "机器人推理轨迹标注昂贵，人工奖励脆弱，而自动生成的规划领域通常只被当作工具，没有被复用为监督信号。"
-methodEn: "The LLM writes symbolic domains and uses them to create problem-plan pairs. Those plans are expanded into chain-of-thought trajectories for supervised fine-tuning; the same domains then define dense, structured checks for reinforcement learning."
-methodZh: "模型先编写符号领域并生成问题—计划对，再把计划扩展为思维链轨迹进行监督微调；同一批领域随后又被用来定义强化学习中的稠密结构化检查。"
+methodEn: "Self-CriTeach infers predicates and action rules from simulated robot demonstrations and expresses them in the planning language PDDL. A symbolic planner tests sampled problems. The model repairs rules using failure traces and prunes redundant rules while preserving solvability.\n\nThe planner produces valid action sequences. The model explains how each action advances the goal, checks its preconditions and effects, and considers alternatives and failed branches. These plans and explanations become paired targets for supervised fine-tuning.\n\nThe same domain then evaluates new plans step by step. Constrained policy optimization rewards the fraction of goal conditions met while limiting violations of action preconditions, inconsistent states and large policy changes."
+methodZh: "Self-CriTeach 从机器人仿真示范中归纳谓词和动作规则，用规划语言 PDDL 表达。符号规划器抽题检验，模型根据失败记录修正规则，并在保持问题可解的前提下删去冗余规则。\n\n规划器生成有效动作序列。模型解释每个动作如何推进目标，检查前置条件和执行效果，同时考察备选动作与失败分支。计划及其解释一同成为监督微调的目标。\n\n同一套领域规则随后逐步评估新计划。约束策略优化按已满足的目标条件比例给奖励，同时限制动作前置条件违规、状态不一致和策略更新过大等问题。"
+methodSource: "https://arxiv.org/pdf/2509.21543v4#page=4"
 resultsEn: "The paper reports higher planning success, stronger transfer across tasks, lower inference cost, and better resistance to imperfect logical-state observations than the compared planning approaches."
 resultsZh: "论文报告其规划成功率、跨任务迁移能力与不完美逻辑状态下的稳健性更高，同时推理成本更低。"
 limitationsEn: "The loop inherits errors from self-generated domain definitions and still depends on symbolic state representations. Real perception and actuation failures may violate assumptions that hold in a PDDL simulator."

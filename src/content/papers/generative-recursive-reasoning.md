@@ -16,15 +16,16 @@ relatedPapers: ["tiny-autoregressive-recursive-models", "growing-to-looping", "d
 readNext: ["tiny-autoregressive-recursive-models", "growing-to-looping"]
 featured: false
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://openreview.net/pdf?id=Vxu6kcIjwV"]
 summaryEn: "GRAM turns latent recursive reasoning into a stochastic generative process rather than a single deterministic refinement path. It can sample multiple internal trajectories, scale inference by width, and model conditional solutions or unconditional inputs."
 summaryZh: "GRAM 把潜在递归推理改造成随机生成过程，而非单一确定性修正路径；它可采样多条内部轨迹、通过宽度扩展推理，并建模条件解或无条件输入。"
 problemEn: "Deterministic recursive reasoning collapses every run to one latent trajectory, limiting uncertainty representation, alternative-hypothesis exploration, and tasks with multiple valid answers."
 problemZh: "确定性递归推理会让每次运行收敛到同一条潜在轨迹，限制不确定性表达、备选假设探索和多解任务能力。"
-methodEn: "Probabilistic latent transitions define a distribution over recursive trajectories and are trained with amortized variational inference. Parallel samples create width scaling without longer token-level chains or larger models."
-methodZh: "概率潜在转移定义递归轨迹分布，并通过摊销变分推断训练；并行采样形成宽度扩展，无需更长的 token 推理链或更大模型。"
+methodEn: "GRAM encodes a puzzle into two interacting latent states. A low-level state performs local computations, while a high-level state tracks the evolving solution. Sampling noise from a learned distribution at the high-level update lets identical inputs follow different paths.\n\nDuring training, a variational posterior can see both puzzle and answer. The objective rewards decoding the right answer while penalizing divergence between these guided transitions and a prior conditioned on the puzzle and current latent states but not the answer.\n\nAt test time, the model samples from that prior and decodes the resulting trajectories. Extra computation can fund parallel attempts, exploring alternative solutions without lengthening a written reasoning chain."
+methodZh: "GRAM 在两个相互作用的隐状态中解题：低层反复做局部计算，高层维护整体解法。更新高层状态时，从学到的分布中采样噪声，同一道题就能走出不同路径。\n\n训练时，变分后验同时看到题目和答案，用来引导轨迹采样。先验只根据题目和当前隐状态预测下一步。目标函数既奖励正确解码答案，也惩罚后验与先验偏离过远。\n\n测试时没有答案，模型只从先验中采样并解码。额外算力可用来并行探索多条轨迹，尝试不同解法，无须让模型写出更长的文字推理链。"
+methodSource: "https://openreview.net/pdf?id=Vxu6kcIjwV#page=3"
 resultsEn: "GRAM outperforms deterministic recursive baselines on Sudoku-Extreme and ARC-AGI, handles multi-solution constraint tasks, and extends to MNIST generation with quality improving over additional refinement steps."
 resultsZh: "GRAM 在 Sudoku-Extreme 与 ARC-AGI 上超过确定性递归基线，可处理多解约束任务，并扩展到 MNIST 生成，质量随额外修正步数提高。"
 limitationsEn: "The demonstrations use specialized reasoning benchmarks and small generative domains, so scaling to broad language tasks is unproven. Stochastic trajectories also add sampling cost and variational-training complexity."

@@ -16,15 +16,16 @@ relatedPapers: ["agent0", "execution-grounded-ai-research"]
 readNext: ["agent0", "scaling-law-discovery"]
 featured: false
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://arxiv.org/abs/2509.07414"]
 summaryEn: "Language Self-Play (LSP) frames a model's capabilities as performance in a competitive game and improves the model by having it play against itself, removing the need for an additional external training dataset."
 summaryZh: "语言自博弈（LSP）把模型能力转化为竞争博弈中的表现，让同一个模型与自身对弈并通过强化学习提升，从而摆脱继续训练必须依赖新增外部数据的前提。"
 problemEn: "Continued LLM improvement usually consumes ever more high-quality data, creating a bottleneck once curated supervision becomes scarce or expensive."
 problemZh: "大模型继续提升通常需要越来越多高质量数据；当人工整理的监督数据稀缺或昂贵时，数据本身就成为瓶颈。"
-methodEn: "LSP constructs a game-theoretic reinforcement-learning objective in which stronger policies emerge through repeated language self-play. Capability is measured through competitive performance rather than imitation of a fixed external dataset."
-methodZh: "LSP 构造博弈论式强化学习目标，让策略在反复的语言自博弈中变强；能力由竞争表现衡量，而不是模仿固定外部数据集。"
+methodEn: "One pretrained model alternates roles through different prompts. The Challenger generates a batch of queries without supplying answers. The Solver samples several responses to each query, and a verifier or preference model assigns task rewards.\n\nThe Solver earns credit for answers that beat the average for that query. Before quality bonuses, the Challenger’s advantage is the batch mean task reward minus that question’s mean. This favors questions that expose the Solver’s current weaknesses.\n\nTo discourage meaningless challenges, a reference model supplies a quality bonus to both roles. Their weighted losses jointly update the shared policy, with a penalty for drifting too far from the reference. New queries come from this updated model."
+methodZh: "同一个预训练模型用不同提示轮流扮演两种角色。出题者生成一批只含问题的请求，解题者为每题采样多个回答，再由验证器或偏好模型给出任务奖励。\n\n对解题者，回答超过同题平均分就得到正向信号。加入质量奖励前，出题者的优势值等于全批任务平均分减去该题平均分，这鼓励它针对解题者目前的薄弱点出题。\n\n为避免靠无意义的问题取胜，参考模型给双方都提供质量加分。训练时加权合并两种角色的损失，惩罚偏离参考模型过远的行为，共同更新策略，再用新策略出下一批题。"
+methodSource: "https://arxiv.org/pdf/2509.07414v3#page=3"
 resultsEn: "Experiments with Llama-3.2-3B-Instruct report that self-play alone improves performance across instruction-following, mathematics, and coding benchmarks. The abstract establishes cross-domain gains but does not provide the full per-benchmark table."
 resultsZh: "在 Llama-3.2-3B-Instruct 上，仅使用自博弈即可提升指令遵循、数学和代码基准表现。摘要确认了跨领域收益，但未给出完整的逐基准数值表。"
 limitationsEn: "The abstract-level evidence centers on one 3B instruction model and three benchmark families. It does not establish indefinite improvement, robustness at larger scales, or freedom from self-generated distribution collapse."
@@ -39,6 +40,6 @@ loopSummaryEn: "Instantiate a language game → let the model play both sides �
 loopSummaryZh: "构造语言博弈 → 模型扮演双方对弈 → 将结果转成强化学习反馈 → 更新策略 → 再与更强版本的自己对弈。"
 ---
 
-Evidence note: the arXiv abstract was checked; full-text section verification remains pending.
+Evidence note: the arXiv abstract was checked; the method was also checked against the paper. The other full-text sections are pending.
 
-证据说明：已核对 arXiv 摘要，论文全文分节核对仍待完成。
+证据说明：已核对 arXiv 摘要，并对照论文核对了方法。其他正文章节尚待核对。

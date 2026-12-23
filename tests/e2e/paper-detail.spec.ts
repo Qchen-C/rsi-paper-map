@@ -18,6 +18,23 @@ test.describe('paper detail', () => {
     await expect(page.locator('[data-read-next]')).not.toHaveCount(0);
   });
 
+  test('pairs each ACE method point with its translation and links to the paper', async ({ page }) => {
+    await page.goto('/rsi-paper-map/papers/ace-context-engineering');
+    const method = page.locator('[data-research-section="method"]');
+    await expect(method.getByRole('link')).toHaveAttribute('href', /arxiv\.org\/pdf\/2510\.04618v\d+#page=4$/);
+    const points = method.getByRole('listitem');
+    await expect(points).toHaveCount(3);
+    await expect(points.first().locator('.lang-en')).toContainText('Generator');
+    await expect(points.first().locator('.lang-zh')).toContainText('生成器');
+    const toggle = page.locator('[data-language-switch]');
+    await toggle.click();
+    await expect(method.locator('.lang-en:visible')).toHaveCount(0);
+    await expect(method.locator('.lang-zh:visible')).toHaveCount(3);
+    await toggle.click();
+    await expect(method.locator('.lang-en:visible')).toHaveCount(3);
+    await expect(method.locator('.lang-zh:visible')).toHaveCount(0);
+  });
+
   test('persists favorite, read, progress, and private note in this browser', async ({ page }) => {
     const favorite = page.getByRole('button', { name: /Favorite|收藏/i });
     await favorite.click();

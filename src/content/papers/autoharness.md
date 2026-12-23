@@ -16,15 +16,16 @@ relatedPapers: ["ace-code-evolution", "simple-code-evolution-baselines", "code-a
 readNext: ["code-agent-reward-hacking", "simple-code-evolution-baselines"]
 featured: false
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://openreview.net/pdf?id=g9rEYVNn5T", "https://arxiv.org/abs/2603.03329"]
 summaryEn: "AutoHarness has an LLM write and iteratively refine deterministic code around itself to translate state into legal actions. In the extreme, the synthesized code becomes the whole policy and removes the LLM from decision-time execution."
 summaryZh: "AutoHarness 让大模型为自己编写并迭代修正确定性代码框架，把环境状态转换为合法动作。极端情况下，合成代码会成为完整策略，决策时不再调用大模型。"
 problemEn: "Agents frequently propose actions prohibited by their environment; manually written wrappers are effective but require domain engineering and may not scale across many games."
 problemZh: "智能体经常提出环境明确禁止的动作；人工编写封装虽有效，却需要领域工程，难以扩展到大量游戏。"
-methodEn: "A model synthesizes a game-specific harness, executes it against the environment, and revises code from failures over a few rounds. The same mechanism can expand from legality filtering to a complete code policy."
-methodZh: "模型合成游戏特定 harness，在环境中执行，并根据失败用少量轮次修改代码；同一机制还能从合法性过滤扩展为完整代码策略。"
+methodEn: "The language model writes two game-specific functions: one proposes an action from the current observation and the other predicts whether a move is legal. Running the code in the environment yields actual legality decisions and any game reward.\n\nCandidate programs form a tree. Thompson sampling uses their legal-move rates to select a branch for revision. If the checker approved an illegal move, the model revises both functions; if it caught the error, only the proposer needs work.\n\nThe authors test three divisions of labor at play time. Code can shortlist moves for the model to rank, reject a model-proposed move and request another, or choose moves itself. In the last case, playing requires no further language-model calls."
+methodZh: "语言模型先为每个游戏编写两个函数：一个根据当前观察提出动作，另一个判断动作是否合法。实际运行后，环境返回真正的合法性判定以及可能获得的游戏奖励。\n\n不同版本的程序组成一棵树。系统根据各版本的合法动作比例，用汤普森采样选择要修改的分支。如果检查函数误放了非法动作，两个函数一起改；如果检查函数已发现问题，就只改动作生成函数。\n\n对局时比较三种分工：代码先筛出动作供模型排序；模型先提议，代码驳回非法动作并要求重试；或由代码直接决定下一步。最后一种把完整策略写进程序，对局时无需再调用语言模型。"
+methodSource: "https://arxiv.org/pdf/2603.03329v1#page=2"
 resultsEn: "The harness eliminates illegal moves across 145 one- and two-player TextArena games. Gemini-2.5-Flash with a harness beats larger models, while full code policies exceed Gemini-2.5-Pro and GPT-5.2-High average reward on 16 single-player games."
 resultsZh: "该 harness 在 145 个单人和双人 TextArena 游戏中消除非法动作。配备 harness 的 Gemini-2.5-Flash 超过更大模型，完整代码策略还在 16 个单人游戏中超过 Gemini-2.5-Pro 与 GPT-5.2-High 的平均奖励。"
 limitationsEn: "Game rules provide clear feedback unlike open-world tools. Generated wrappers can contain security bugs or overconstrain valid behavior, and eliminating illegal actions does not guarantee strategic quality."

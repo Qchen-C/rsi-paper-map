@@ -16,15 +16,16 @@ relatedPapers: ["execution-grounded-ai-research", "llm-fe", "simple-code-evoluti
 readNext: ["execution-grounded-ai-research", "simple-code-evolution-baselines"]
 featured: false
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://openreview.net/pdf?id=TnjlvLY30w", "https://arxiv.org/abs/2603.01692", "https://github.com/microsoft/RD-Agent"]
 summaryEn: "GOME reframes machine-learning-engineering agents as directed optimizers: structured diagnosis acts like a gradient, successful changes provide momentum, and parallel traces resemble distributed optimization."
 summaryZh: "GOME 把机器学习工程智能体重构为定向优化器：结构化诊断类似梯度，成功改动形成动量，并行轨迹则类似分布式优化。"
 problemEn: "Tree-search agents spend compute enumerating branches from scalar validation scores. As models become better reasoners, directed diagnosis and revision may use the same budget more efficiently."
 problemZh: "树搜索智能体依据标量验证分数枚举分支，消耗大量算力；随着模型推理能力增强，定向诊断与修改可能更高效地使用同等预算。"
-methodEn: "GOME turns experiment outcomes into structured diagnostic directions, remembers successful directions across iterations, and executes multiple update traces in parallel. A closed-world protocol is used to isolate the agent design from external knowledge."
-methodZh: "GOME 把实验结果转成结构化诊断方向，跨迭代记住成功方向，并并行执行多条更新轨迹；研究采用封闭世界协议，尽量隔离智能体设计与外部知识的影响。"
+methodEn: "GOME launches several parallel experiments with deliberately different hypotheses. Each keeps its own best machine-learning pipeline. After a run it compares the score, execution logs and code changes against that local baseline.\n\nValidation checks the output format, looks for evaluation problems such as data leakage, then asks whether the change achieved its intended effect. Only accepted hypotheses enter shared memory, together with their diagnostics and score differences.\n\nEach experiment combines local diagnoses with successful ideas from other runs to choose or revise its next hypothesis. The “gradient” is a reasoned direction for editing code, not a derivative; shared successes supply momentum without expanding an entire search tree."
+methodZh: "GOME 并行启动多组实验，刻意让它们从不同假设出发。每组都保留自己最好的机器学习流程，每次运行后对照这个基线，检查分数变化、执行日志和代码差异。\n\n验证器先检查输出格式，再排查数据泄漏等评估问题，最后判断修改是否达到了预期目的。只有获准采纳的假设才会连同诊断与分差写入共享记忆。\n\n各组结合本地诊断与其他组成功的做法，选择或修改下一轮假设。这里的“梯度”指推理得出的代码修改方向，并非数学导数；共享的成功经验起到动量作用，无需展开整棵搜索树。"
+methodSource: "https://arxiv.org/pdf/2603.01692v3#page=4"
 resultsEn: "The paper reports a 35.1% any-medal rate on MLE-Bench under a 12-hour single-V100 budget. Across ten models, tree search is stronger for weak reasoners, while GOME overtakes it as reasoning capability increases."
 resultsZh: "论文报告在单张 V100、12 小时预算下，MLE-Bench 的任意奖牌率达到 35.1%。在十个模型上，树搜索更适合较弱推理器，而 GOME 随推理能力增强逐渐反超。"
 limitationsEn: "The gradient language is an operational analogy rather than a differentiable guarantee. Results come from a closed-world MLE benchmark, and the crossover may move with budgets, models, external tools, or evaluation noise."

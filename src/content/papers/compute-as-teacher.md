@@ -16,15 +16,16 @@ relatedPapers: ["test-time-self-distillation", "self-evolving-rubrics", "gasp"]
 readNext: ["test-time-self-distillation", "self-evolving-rubrics"]
 featured: false
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://openreview.net/pdf?id=WA6q2pNQhj", "https://arxiv.org/abs/2509.14234", "https://proceedings.mlr.press/v306/jayalath26a.html"]
 summaryEn: "Compute as Teacher (CaT) turns a group of inference-time rollouts into a synthesized pseudo-reference, then derives rewards from that reference for post-training without human labels. It supports both verifiable answers and open-ended domains."
 summaryZh: "Compute as Teacher（CaT）把一组推理时 rollout 合成为伪参考答案，再据此构造奖励，在没有人工标签的情况下进行后训练，并同时覆盖可验证与开放式任务。"
 problemEn: "Post-training needs learning signals even when no gold answer or programmatic verifier exists. Best-of-N selection spends inference compute but does not automatically convert exploration into a reusable policy."
 problemZh: "即使没有标准答案或程序化验证器，后训练仍需要学习信号；Best-of-N 选择会消耗推理算力，却不会自动把探索结果沉淀成可复用策略。"
-methodEn: "The current policy generates parallel rollouts and a frozen anchor synthesizes them into a reference. Verifiable tasks use answer equivalence; non-verifiable tasks generate binary, auditable rubrics from the reference and have an independent LLM judge score them for RL."
-methodZh: "当前策略生成并行轨迹，冻结的锚点模型将其综合为参考答案。可验证任务采用答案等价性；不可验证任务从参考答案生成二元、可审计量规，再由独立大模型裁判评分用于强化学习。"
+methodEn: "For each prompt, the current policy generates a group of answers. A frozen copy of the initial policy reads the group and writes a single pseudo-reference. Unlike picking the most frequent answer, synthesis can combine complementary pieces from different attempts.\n\nFor math, each attempt is rewarded if its extracted final expression matches the pseudo-reference. For open-ended questions, the frozen model converts the reference into specific yes/no criteria. A separate judge scores each attempt by the fraction of criteria met.\n\nGRPO normalizes rewards within the original group and updates the answering policy. The same samples thus supply both the evidence for the reference and the examples for training. Only the responding policy changes; the reference writer stays fixed."
+methodZh: "同一道题先由当前策略并行生成一组回答。初始策略的冻结副本阅读整组内容，综合写出一份伪参考答案。与直接选得票最多的答案不同，综合时可以把不同尝试中互补的片段拼到一起。\n\n数学题抽取最终表达式，与伪参考答案一致就得分。开放题则由冻结模型把参考答案拆成可以逐项回答「是或否」的标准，独立裁判按每份回答满足的标准比例打分。\n\nGRPO 在原来这组回答内部把奖励标准化，再更新答题策略。同一批样本既是合成参考答案的依据，也是接受评分的训练样本。下一轮答题策略会变化，负责写参考答案的模型保持不变。"
+methodSource: "https://arxiv.org/pdf/2509.14234v3#page=3"
 resultsEn: "At test time, CaT improves small Gemma, Qwen, and Llama models by up to 27% on MATH-500 and 12% on HealthBench. CaT-RL reaches gains up to 33% and 30%, and HealthBench quality is retained with nine times less test-time compute."
 resultsZh: "测试时，CaT 在 MATH-500 与 HealthBench 上分别最高提升小型 Gemma、Qwen 和 Llama 模型 27% 与 12%；CaT-RL 的提升最高达 33% 与 30%，并以少 9 倍的测试计算保持 HealthBench 质量。"
 limitationsEn: "Pseudo-references can consolidate shared rollout errors, and rubric judging inherits anchor and judge bias. Training saves future inference cost only after paying substantial rollout and RL compute up front."

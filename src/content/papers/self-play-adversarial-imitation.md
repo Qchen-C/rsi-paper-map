@@ -16,15 +16,16 @@ relatedPapers: ["language-self-play", "inspo", "gasp"]
 readNext: ["language-self-play", "inspo"]
 featured: false
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://openreview.net/pdf?id=rL0GEyoMvE", "https://arxiv.org/abs/2602.01357"]
 summaryEn: "The paper interprets LLM self-play fine-tuning as adversarial imitation learning: the model competes with a regularized implicit reward player that is also parameterized by the model. This unifies self-play imitation with preference alignment."
 summaryZh: "论文把大模型自博弈微调解释为对抗式模仿学习：模型与一个同样由模型参数化、带正则的隐式奖励玩家博弈，从而统一自博弈模仿与偏好对齐。"
 problemEn: "Self-play can turn weak models into stronger ones without external preference data, but its objectives and convergence behavior have lacked a common theoretical account."
 problemZh: "自博弈能在没有外部偏好数据时把弱模型变强，但其目标与收敛行为一直缺少统一理论解释。"
-methodEn: "The fine-tuning process is written as a min-max game between a policy and implicit reward player. The analysis establishes equilibrium convergence, then motivates a chi-square-divergence variational objective with bounded rewards for improved stability."
-methodZh: "微调过程被写成策略与隐式奖励玩家之间的极小极大博弈。分析给出均衡收敛结论，并据此提出具有有界奖励的卡方散度变分目标以提高稳定性。"
+methodEn: "For each prompt, expert examples and fresh model responses define two distributions. The authors cast imitation as a game: a reward function tries to separate them, while the policy seeks higher rewards without moving too far from its previous version.\n\nPenalizing squared rewards on an equal mixture of the two sources yields a mixed χ² objective with bounded optimal rewards. The authors use that bound to control the duality gap, a measure of distance from equilibrium.\n\nSPIF expresses the reward as a scaled log probability ratio between the new and old policies. Least squares fits positive targets for expert examples and negative targets for model samples. The updated policy supplies new samples for the next round."
+methodZh: "对同一提示，专家示范和模型新生成的回答分别代表两种分布。作者把模仿写成博弈：奖励函数要拉开两者的分差，策略则要提高自身得分，同时限制相对上一版的偏移。\n\n在两类样本等权混合的分布上惩罚奖励的平方，可得到混合 χ² 目标，并使最优奖励有界。作者据此约束衡量博弈离均衡还有多远的对偶间隙。\n\n具体算法 SPIF 用新旧策略的对数概率比乘以系数表示奖励，以最小二乘法让专家样本逼近正目标、模型样本逼近负目标。更新后的策略再生成下一轮对照样本。"
+methodSource: "https://arxiv.org/pdf/2602.01357v2#page=4"
 resultsEn: "Experiments across several language-model fine-tuning tasks report consistent improvements over existing self-play methods and support the stability claims of the proposed objective."
 resultsZh: "在多项语言模型微调任务上，实验报告该方法持续优于已有自博弈方案，并支持新目标的稳定性主张。"
 limitationsEn: "Game-theoretic convergence relies on modeling assumptions and may not predict neural optimization dynamics at scale. The implicit reward can still encode bias or exploit weaknesses in self-generated comparisons."

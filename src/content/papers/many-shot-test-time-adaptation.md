@@ -16,15 +16,16 @@ relatedPapers: ["in-context-adaptation", "contextual-drag", "test-time-self-dist
 readNext: ["in-context-adaptation", "contextual-drag"]
 featured: false
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://openreview.net/pdf?id=Ne0s3UOzdB"]
 summaryEn: "This empirical study treats many-shot prompting as an input-space model update and measures how demonstration count, ordering, and selection alter behavior. More context helps selectively, not monotonically or universally."
 summaryZh: "这项实证研究把多示例提示视为输入空间中的模型更新，并测量示例数量、顺序与选择如何改变行为；更多上下文只在特定条件下有益，并非单调或普遍有效。"
 problemEn: "Long contexts make it easy to inject hundreds of examples, but practitioners lack reliable guidance on when this improves a model versus adding noise, bias, or fragile ordering effects."
 problemZh: "长上下文使注入数百个示例变得容易，但实践者缺乏可靠依据来判断它何时改进模型、何时只增加噪声、偏差或脆弱的顺序效应。"
-methodEn: "The authors vary update magnitude, example order, and selection policy across tasks and LLaMA backbones, and compare plain many-shot prompting with Dynamic and Reinforced ICL."
-methodZh: "作者在多类任务和 LLaMA 骨干上改变更新规模、示例顺序与选择策略，并比较普通多示例提示、动态 ICL 与强化 ICL。"
+methodEn: "The study freezes LLaMA weights and treats the number of demonstrations in the prompt as the size of a test-time update. It varies that count and the ordering of examples, tracking performance across model sizes.\n\nAt fixed demonstration count on Banking77, the authors compare equal quotas per label against sampling across labels. They also compare random examples with nearest neighbors of the query in embedding space, excluding duplicate query text.\n\nOn GPQA Diamond, Reinforced ICL replaces plain answer pairs with worked solutions whose final answers match the reference labels. Comparing how scores change with example count across classification, extraction, reasoning and translation reveals where extra context helps or saturates."
+methodZh: "研究固定 LLaMA 的权重，把提示中的示例数量当作测试时更新的幅度。分别改变示例数与排列顺序，跟踪不同规模模型的表现。\n\n在 Banking77 上固定示例总数，对照每类等额选取和跨类别自由选取。再比较随机抽样与按查询嵌入检索近邻，排除和当前查询文本相同的示例。\n\n在 GPQA Diamond 上，强化式上下文学习用带推理过程且最终答案匹配标准答案的示例替代简单问答对。分别考察分类、抽取、推理和翻译任务中分数随示例数变化的曲线，判断何时增加上下文仍有帮助。"
+methodSource: "https://openreview.net/pdf?id=Ne0s3UOzdB#page=2"
 resultsEn: "Structured classification and extraction tasks often improve until a moderate-size saturation point. Open-ended generation such as translation gains little, and results are highly sensitive to prompt organization."
 resultsZh: "结构化分类与抽取任务通常会提升到中等规模后饱和；翻译等开放式生成收益很小，结果还对提示组织方式高度敏感。"
 limitationsEn: "Findings center on selected LLaMA models and tasks, so optimal context size is not universal. Longer prompts increase latency and may crowd out instructions or evidence."

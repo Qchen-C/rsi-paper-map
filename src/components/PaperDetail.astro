@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { THEMES } from '../data/themes';
 import { withBase } from '../lib/base-path';
+import { methodPoints } from '../lib/content-schema';
 import ProgressPanel from './ProgressPanel.astro';
 
 type PaperEntry = CollectionEntry<'papers'>;
@@ -23,9 +24,12 @@ const evidenceLabel = data.evidenceStatus === 'full-text-checked'
     ? '摘要核对 · Abstract checked'
     : '元数据 · Metadata only';
 const sourceLabels = { openreview: 'OpenReview', arxiv: 'arXiv', code: 'Code', project: 'Project' } as const;
+const methodZh = methodPoints(data.methodZh);
+const methodSteps = methodPoints(data.methodEn).map((en, i) => ({ en, zh: methodZh[i] }));
+const methodPage = data.methodSource?.split('#page=')[1];
 const researchSections = [
   { id: 'problem', title: 'Problem · 问题', en: data.problemEn, zh: data.problemZh },
-  { id: 'method', title: 'Method · 方法', en: data.methodEn, zh: data.methodZh },
+  { id: 'method', title: 'Method · 方法', steps: methodSteps },
   { id: 'results', title: 'Results · 结果', en: data.resultsEn, zh: data.resultsZh },
   { id: 'limitations', title: 'Limits · 局限', en: data.limitationsEn, zh: data.limitationsZh },
   { id: 'why-read', title: 'Why read it · 为什么读', en: data.whyReadEn, zh: data.whyReadZh },
@@ -81,10 +85,32 @@ const researchSections = [
 
       <div class="research-sections">
         {researchSections.map((section) => (
-          <section data-research-section={section.id}>
+          <section id={section.id} data-research-section={section.id}>
             <h2>{section.title}</h2>
-            <p class="lang-en">{section.en}</p>
-            <p class="lang-zh">{section.zh}</p>
+            {section.steps ? (
+              <>
+                {data.methodSource && (
+                  <a class="method-source" href={data.methodSource} target="_blank" rel="noreferrer">
+                    {methodPage ? `方法原文 · PDF p. ${methodPage}` : '作者项目页 · Project'} <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+                <ol class="method-steps">
+                  {section.steps.map((step) => (
+                    <li>
+                      <div class="method-pair">
+                        <p class="lang-en" lang="en">{step.en}</p>
+                        <p class="lang-zh" lang="zh-CN">{step.zh}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </>
+            ) : (
+              <>
+                <p class="lang-en">{section.en}</p>
+                <p class="lang-zh">{section.zh}</p>
+              </>
+            )}
           </section>
         ))}
       </div>

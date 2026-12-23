@@ -16,15 +16,16 @@ relatedPapers: ["shape-of-thought", "verified-synthetic-data", "self-directed-ro
 readNext: ["shape-of-thought", "self-directed-robot-learning"]
 featured: false
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://openreview.net/pdf?id=jfi88XbVsn", "https://research.ibm.com/publications/leveraging-suboptimal-and-noisy-trajectories-for-goal-conditional-offline-rl"]
 summaryEn: "In goal-conditioned offline RL, imperfect trajectories can expand state coverage even when they are poor demonstrations. The method uses them as exploration experts while preserving policy learning from high-quality data."
 summaryZh: "在目标条件离线 RL 中，不完美轨迹即使不是好示范，也能扩大状态覆盖。该方法把它们当作探索专家，同时保留从高质量数据学习策略。"
 problemEn: "Offline RL cannot actively explore and often discards noisy trajectories, leaving expert-only datasets narrow and brittle in large state spaces."
 problemZh: "离线 RL 无法主动探索，又常丢弃噪声轨迹，使仅含专家数据的数据集在大状态空间中覆盖狭窄且脆弱。"
-methodEn: "The theory analyzes how suboptimal data connects additional states and goals. The learning pipeline separates their coverage role from the imitation role of expert demonstrations, preventing noisy actions from becoming the primary policy target."
-methodZh: "理论分析次优数据如何连接额外状态与目标；学习流程把其覆盖作用与专家示范的模仿作用分开，避免让噪声动作成为主要策略目标。"
+methodEn: "The authors split offline trajectories by quality and fit two goal-conditioned value functions. Both learn from state transitions without action labels, so even a poor demonstration provides evidence about states that experts rarely visit.\n\nA network learns to predict which dataset a state resembles. Its novelty score sets the mixing weight: states typical of expert runs favor the expert estimate, while unfamiliar states give the exploratory estimate more influence.\n\nAfter one pass over the expert data, the low-level policy weights demonstrated actions by how much the mixed value rises toward a subgoal. It still imitates only expert actions; noisy actions change the estimates, not the targets."
+methodZh: "作者把离线轨迹按质量分成两组，分别拟合给定目标下的状态价值。估值只需知道状态如何转移，不必模仿动作，因此即使示范很差，也能提供专家很少到访的状态信息。\n\n另一个网络学习判断当前状态更像来自哪组数据，给出新颖度。常见于专家轨迹的状态更依赖专家估值，专家较少覆盖的状态则提高探索估值的权重。\n\n先用专家数据训练一遍，再看每个动作让混合价值朝子目标提升了多少，据此给底层策略的模仿样本加权。动作标签始终来自专家，噪声轨迹只影响估值。"
+methodSource: "https://openreview.net/pdf/f7c0515d2f9c80e14f61477bb58b0f1c2f5a7d2d.pdf#page=6"
 resultsEn: "Across tested environments, adding large-scale noisy trajectories consistently improves over baselines and expert-only training, with the largest gains in complex spaces where coverage is most limited."
 resultsZh: "在所测环境中，加入大规模噪声轨迹持续优于基线与纯专家训练，尤其在覆盖最不足的复杂状态空间中收益最大。"
 limitationsEn: "Not all noise expands useful coverage; adversarial, biased, or physically impossible trajectories can mislead learning. The framework assumes goals and state relationships can be recovered reliably from static data."

@@ -16,15 +16,16 @@ relatedPapers: ["munkey", "orthogonal-continual-unlearning", "sahoo"]
 readNext: ["munkey", "orthogonal-continual-unlearning"]
 featured: false
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://openreview.net/pdf?id=0IbjWHRGMC", "https://arxiv.org/abs/2603.11210", "https://github.com/jmirlach/ReGUn"]
 summaryEn: "ReGUn makes a model treat forget-set inputs like unseen data by distilling class-conditioned output distributions derived from a disjoint held-out set. Retain-set training protects ordinary utility during the update."
 summaryZh: "ReGUn 从独立留出集构造类别条件输出分布，并把遗忘集输入蒸馏成类似未见数据的行为；同时用保留集训练保护正常效用。"
 problemEn: "Approximate unlearning often maximizes loss or assigns random labels, unstable signals that can destroy generalization without making behavior resemble retraining from scratch."
 problemZh: "近似遗忘常采用最大化损失或随机标签，这些不稳定信号会破坏泛化，却未必让模型行为接近从头重训。"
-methodEn: "For each forget batch, the method builds a soft target from held-out inputs with the same class histogram and distills the model toward it, while a retain loss preserves performance on allowed data."
-methodZh: "对每个遗忘批次，该方法从类别直方图相同的留出输入构造软目标并执行蒸馏，同时用保留损失维持允许数据上的表现。"
+methodEn: "ReGUn draws a batch of examples to forget and counts how many belong to each class. It then draws the same class counts from a separate set never used for training, without matching individual images.\n\nA frozen copy of the original classifier predicts a probability distribution for each held-out image. Averaging these predictions produces one shared soft target for the entire forget batch, representing how the model responds to unseen data with that class mix.\n\nThe update minimizes KL divergence from this target to each forget prediction while minimizing cross-entropy on retained examples with their real labels. Separate weights control the trade-off between imitating unseen-data behavior and preserving classification utility."
+methodZh: "ReGUn 抽取一批待遗忘样本，统计各类别的样本数。再从未参与训练的独立留出集中按相同类别数量抽样，不要求给每张待遗忘图像找到一张相似图像。\n\n冻结原始分类器的副本，让它输出每张留出图像的类别概率分布。把这些分布求平均，得到整批待遗忘样本共用的软目标，近似模型面对同样类别构成的陌生数据时的反应。\n\n更新时，对待遗忘样本逐一最小化从软目标到预测分布的 KL 散度；对保留样本则用真实标签计算交叉熵。两项损失的权重分别控制遗忘强度与分类能力的保留程度。"
+methodSource: "https://arxiv.org/pdf/2603.11210v3#page=4"
 resultsEn: "Across several image architectures, datasets, and forget fractions, ReGUn reports a consistently stronger forgetting–utility trade-off than standard approximate-unlearning baselines."
 resultsZh: "在多种图像架构、数据集与遗忘比例上，ReGUn 报告的遗忘—效用权衡持续优于标准近似遗忘基线。"
 limitationsEn: "This is empirical approximate unlearning, not a certificate of equivalence to retraining. The default reference model was originally trained on the forget data, and experiments are limited to supervised image classification."

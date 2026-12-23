@@ -16,15 +16,16 @@ relatedPapers: ["test-time-self-distillation", "adaptive-meta-curriculum", "iter
 readNext: ["adaptive-meta-curriculum", "test-time-self-distillation"]
 featured: false
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://openreview.net/pdf?id=G0GE1xbR0w", "https://arxiv.org/abs/2603.03524"]
 summaryEn: "MASS learns to generate and score a small synthetic curriculum tailored to each test problem, temporarily updates the model on it, and optimizes the entire behavior for post-update task performance."
 summaryZh: "MASS 学会为每个测试问题生成并评分一个小型合成课程，先据此临时更新模型，再以更新后的任务表现优化整套行为。"
 problemEn: "Static models face novel domains at inference, while naive self-generated practice examples may be irrelevant or harmful and per-instance supervision is scarce."
 problemZh: "静态模型在推理时会遇到新领域，而朴素自生成练习可能无关或有害，每个实例可用的监督又很稀缺。"
-methodEn: "An inner loop performs parameter updates on weighted synthetic problem–solution pairs. An outer loop differentiates downstream loss through those updates so the generator and scorer learn which curricula cause useful adaptation."
-methodZh: "内循环用加权的合成“问题—解答”对更新参数；外循环把下游损失穿过这些更新反向传播，使生成器与评分器学会哪些课程能带来有效适应。"
+methodEn: "During meta-training, the generator sees a target math problem and writes 12 practice problems with solutions. A scorer reads each pair alongside the target and assigns it a weight for two temporary LoRA fine-tuning steps.\n\nThe adapted model attempts the target. Using a gold solution or verified attempts, the outer loop differentiates the target loss through both updates. If raising an example’s weight would lower that loss, the generator is rewarded for producing it.\n\nAt test time the trained generator produces six pairs for the new problem. The model fine-tunes on them with equal weights before answering. The scorer teaches the generator during training but is not required for this test procedure."
+methodZh: "元训练时，生成器看到一道目标数学题，编写 12 道配有解答的练习题。评分器逐一对照目标问题，决定每道练习在两步临时 LoRA 微调中占多大权重。\n\n微调后的模型再做原题。外循环以标准解或通过验证的答案为目标，沿两步更新反传损失。如果提高某道练习的权重能降低原题损失，生成这道练习就能获得奖励。\n\n测试时，训练好的生成器只为新题编写 6 组练习与解答。模型对它们做等权微调，再回答原题。评分器在训练时教会生成器选什么题，测试时无需再次打分。"
+methodSource: "https://arxiv.org/pdf/2603.03524v2#page=1"
 resultsEn: "Mathematical-reasoning experiments show that MASS learns problem-specific curricula that provide effective, data-efficient test-time adaptation."
 resultsZh: "数学推理实验表明，MASS 能学习问题特定课程，实现有效且数据高效的测试时适应。"
 limitationsEn: "Bilevel meta-gradients and per-instance weight updates are computationally demanding and require white-box model access. Evidence is currently limited to mathematical reasoning."

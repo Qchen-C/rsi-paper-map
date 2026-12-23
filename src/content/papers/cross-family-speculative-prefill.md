@@ -16,15 +16,16 @@ relatedPapers: ["contextual-drag", "log-augmented-generation", "simplemem"]
 readNext: ["contextual-drag", "log-augmented-generation"]
 featured: false
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://openreview.net/pdf?id=7dNjMllnWe"]
 summaryEn: "A small draft model estimates attention-based token importance and compresses a prompt before a larger target model reads it—even when the two models use different architectures and tokenizers. No extra training is required."
 summaryZh: "小型草稿模型依据注意力估计 token 重要性，并在大型目标模型读取前压缩提示，即使两者架构和分词器不同；整个过程无需额外训练。"
 problemEn: "Repeated long-context calls make prompt prefill a major agent latency cost, yet many frontier targets have no smaller same-family model that shares their tokenizer."
 problemZh: "重复长上下文调用使提示预填充成为智能体延迟的主要来源，但许多前沿目标模型没有共享分词器的小型同家族模型。"
-methodEn: "The draft model scores semantic token importance, those scores are mapped across tokenizer boundaries, and only a compressed subset is passed to Qwen, LLaMA, or DeepSeek-family targets."
-methodZh: "草稿模型评估语义 token 重要性，重要性跨分词器边界映射，再只把压缩后的子集传给 Qwen、LLaMA 或 DeepSeek 家族目标模型。"
+methodEn: "A small draft model tokenizes the full prompt and looks a few steps ahead. The algorithm pools attention across those steps, smooths the resulting importance scores and ranks chunks of neighboring tokens rather than picking isolated words.\n\nThe desired compressed length divided by the original length, both measured with the target tokenizer, determines the keep rate. The system retains the highest-ranked chunks, merges neighbors and maps the selected spans back to text in their original order.\n\nA delimiter marks gaps between spans. The target model tokenizes this shorter text afresh and numbers positions consecutively from zero. No weights are trained and no one-to-one correspondence between the two vocabularies is needed."
+methodZh: "小型草稿模型先读完整提示，向前试生成几步。系统汇总这几步对原文的注意力，平滑重要性分数，再把相邻词元分块排序，避免只挑出零散的词。\n\n保留比例等于目标长度除以原始长度，两者都按目标模型的分词方式计算。系统取排名靠前的块，合并相邻块，再按原文顺序把选中区间还原成文本。\n\n不连续的片段用分隔符标明断点。目标模型用自己的分词器重读短文本，位置编号从零连续排列。两个模型传递的是文本片段，不必逐个对齐词表或位置，也不需要额外训练。"
+methodSource: "https://openreview.net/pdf?id=7dNjMllnWe#page=3"
 resultsEn: "Across diverse tasks, cross-family compression retains roughly 90–100% of full-prompt performance, occasionally improves accuracy through denoising, and substantially reduces time to first token."
 resultsZh: "在多种任务上，跨家族压缩保留完整提示约 90–100% 的表现，偶尔因去噪而提升准确率，并显著降低首 token 延迟。"
 limitationsEn: "Importance transfer can fail when the draft model lacks the target's task knowledge or token alignment is poor. Compression risks dropping rare decisive evidence, and latency gains depend on implementation overhead."

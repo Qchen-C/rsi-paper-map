@@ -16,15 +16,16 @@ relatedPapers: ["automedprompt-textual-gradients", "gasp", "llm-fe"]
 readNext: ["automedprompt-textual-gradients", "llm-fe"]
 featured: false
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://openreview.net/pdf?id=h0XYERyeL6", "https://arxiv.org/abs/2511.12063", "https://github.com/Enoch-H-Kang/TextBO"]
 summaryEn: "TextBO optimizes prompts when evaluations, not generations, are the scarce resource. It combines LLM-proposed textual gradients with Best-of-N selection and connects that procedure to upper-confidence-bound Bayesian optimization."
 summaryZh: "TextBO 针对“评估比生成更稀缺”的提示优化场景，把大模型提出的文本梯度与 Best-of-N 选择结合，并将该过程连接到上置信界贝叶斯优化。"
 problemEn: "Prompt optimizers can generate many candidates cheaply but often spend expensive evaluations inefficiently; standard Bayesian optimization is difficult because language has no ordinary gradient or explicit calibrated surrogate."
 problemZh: "提示优化器可以廉价地产生大量候选，却常低效消耗昂贵评估；而语言空间既没有普通梯度，也缺少显式校准代理模型，使标准贝叶斯优化难以直接应用。"
-methodEn: "An LLM proposes local textual edits, several candidates are sampled around each direction, and evaluation selects promising updates. The analysis shows that this textual-gradient plus Best-of-N procedure statistically emulates ascent on a canonical UCB acquisition function."
-methodZh: "大模型先提出局部文本修改方向，再围绕每个方向采样多个候选并通过评估选优。论文分析表明，“文本梯度 + Best-of-N”在统计上模拟了经典 UCB 采集函数的上升过程。"
+methodEn: "TextBO evaluates several starting prompts and records each prompt, output and external score in a shared history. A critic distills past evaluations into guidance for parallel search trajectories.\n\nAt each inner step, the critic proposes N local edits to a prompt. The system generates outputs for the edited prompts and the critic runs pairwise comparisons. The winner seeds the next step without calling the costly external evaluator.\n\nOnly the final candidate on each trajectory receives an external score. A drop triggers rollback, but the observation stays in the shared history. Under the paper’s assumptions, this selection rule asymptotically approximates ascent on an upper confidence bound, balancing predicted quality with uncertainty."
+methodZh: "TextBO 先评测多个起始提示，把提示、生成结果与外部得分一起存入共享历史。评议模型将历次评测提炼成改写建议，供多条搜索路径共用。\n\n每个内部步骤中，评议模型针对当前提示提出 N 种局部修改。系统按修改后的提示分别生成结果，评议模型两两比较，胜者进入下一步。这个过程不调用昂贵的外部评测。\n\n每条路径只对末尾候选做外部评测。若分数下降就回退，但此次记录仍留在历史中。按论文的假设，这种择优方式渐近近似沿置信上界上升，在预测质量与不确定性之间取舍。"
+methodSource: "https://arxiv.org/pdf/2511.12063v3#page=19"
 resultsEn: "On automated advertising-alignment tasks, TextBO achieves better performance per evaluation than Best-of-N and GEPA. Adding its multi-step mechanism to GEPA also improves agentic benchmark results over standard GEPA."
 resultsZh: "在自动广告对齐任务上，TextBO 的单位评估性能优于 Best-of-N 与 GEPA；把其多步机制加入 GEPA，也在智能体基准上超过标准 GEPA。"
 limitationsEn: "The implicit surrogate lives inside the chosen LLM, so behavior may shift across model families. The advantage matters most when evaluation is expensive and reasonably reliable; noisy evaluators can still steer the loop poorly."

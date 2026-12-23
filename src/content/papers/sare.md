@@ -16,15 +16,16 @@ relatedPapers: ["ace-context-engineering", "execution-grounded-ai-research", "ev
 readNext: ["execution-grounded-ai-research", "ace-context-engineering"]
 featured: false
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://openreview.net/pdf?id=ihcRmUkXHF"]
 summaryEn: "SARE learns recurring lessons from execution trajectories across research repositories and applies targeted edits to its system prompt, task template, and cumulative cheatsheet. It preserves validated instructions while adding reusable strategies."
 summaryZh: "SARE 从多个科研仓库的执行轨迹中学习重复出现的经验，并定向修改系统提示、任务模板和累积备忘单；它保留已验证指令，同时加入可复用策略。"
 problemEn: "Research-code reproduction combines undocumented conventions, brittle environments, delayed feedback, and heterogeneous outputs, while local prompt rewrites forget lessons that recur across repositories."
 problemZh: "科研代码复现同时面对未记录约定、脆弱环境、延迟反馈和异构输出，而局部提示重写会忘掉跨仓库反复出现的经验。"
-methodEn: "A Global Training Context aggregates trajectories from multiple repositories, detects common failure modes, distills heuristics, and incrementally edits configurable prompt fields instead of replacing the whole prompt."
-methodZh: "全局训练上下文汇总多个仓库的轨迹，识别共同失败模式，提炼启发式经验，并增量修改可配置提示字段，而非整体重写。"
+methodEn: "SARE runs a fixed coding agent on a batch of research repositories. For each task it records observations, actions and the score of the final artifact against the requested result, optionally alongside an expert trace.\n\nA reflector reads these traces together with summaries of earlier edits and descriptions of tasks outside the batch. The extra context helps it distinguish a recurring setup or reporting problem from a quirk of one repository.\n\nThe reflector writes small editing programs targeting the system prompt, task template or persistent cheatsheet. It summarizes the edits for later reflection, and the next batch runs with the revised instructions rather than retrained weights."
+methodZh: "SARE 让同一个编程智能体在一批科研仓库中执行任务。每项任务都记录观察、操作和最终产物相对目标的得分；有专家操作记录时，也把它作为对照。\n\n反思器把这批轨迹、之前的修改摘要和批次外的任务描述放在一起阅读，判断环境配置或结果报告中的问题究竟反复出现，还是某个仓库的特例。\n\n反思器编写小段编辑程序，定点修改系统提示、任务模板或长期维护的操作速查表，并把修改摘要留给下一轮反思。下一批任务沿用修订后的指令，模型权重不变。"
+methodSource: "https://openreview.net/pdf?id=ihcRmUkXHF#page=4"
 resultsEn: "SARE reports gains of 23.6% on SUPER, 3.5% on ResearchCodeBench, and 7.1% on ScienceAgent-Bench over the referenced prior best human or prompt-optimization baselines."
 resultsZh: "相对文中引用的既有人类或提示优化最佳基线，SARE 报告在 SUPER、ResearchCodeBench 和 ScienceAgent-Bench 上分别提升 23.6%、3.5% 和 7.1%。"
 limitationsEn: "Cross-repository heuristics can encode benchmark-specific shortcuts or stale environment assumptions. Prompt growth consumes context, and reported gains depend on the chosen agent and evaluation harnesses."

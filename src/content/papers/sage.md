@@ -16,15 +16,16 @@ relatedPapers: ["language-self-play", "self-play-adversarial-imitation", "verifi
 readNext: ["language-self-play", "verified-synthetic-data"]
 featured: false
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://openreview.net/pdf?id=b3dPMokQki"]
 summaryEn: "SAGE trains two instances of a model in an asymmetric game: a Setter invents and solves problems while an Opponent tries to solve them. Reward concentrates generation near the model's current capability frontier without human-curated examples."
 summaryZh: "SAGE 让同一模型的两个实例进行非对称博弈：出题者生成并解答问题，对手尝试独立求解；奖励把生成过程推向模型当前能力边界，无需人工整理样本。"
 problemEn: "Reasoning improvement is constrained by a shrinking supply of novel, appropriately difficult training problems, while indiscriminate self-generation produces trivial or unsound data."
 problemZh: "推理能力提升受制于新颖且难度合适的训练题越来越稀缺，而无筛选的自生成数据往往过于简单或不可靠。"
-methodEn: "The Setter is rewarded when its answer verifies but the frozen Opponent fails. Code-Game uses program execution as verifier; Math-Game uses an external LLM judge, creating an automatically adapting curriculum."
-methodZh: "当出题者答案通过验证而冻结的对手失败时，出题者获得奖励；Code-Game 用程序执行验证，Math-Game 用外部 LLM 裁判，由此形成自动适应的课程。"
+methodEn: "The Setter generates both a problem and a proposed answer. The Opponent sees only the problem and solves it independently. In the main setup the Opponent stays frozen, providing a fixed measure of difficulty.\n\nIn Code-Game, both predict the single value printed by a deterministic Python program, which execution reveals. In Math-Game, an external language model judges numerical or symbolic answers. Invalid problems incur a penalty.\n\nOnly a correct Setter facing a wrong Opponent earns a positive reward. Two correct answers earn zero; a wrong Setter is penalized. GRPO compares rewards within each group to favor problems the Setter can solve but its opponent cannot."
+methodZh: "出题者同时提交题目和自己的答案，对手只见题目，必须独立作答。主要实验冻结对手参数，让出题者面对一个固定的难度参照。\n\n代码游戏要求双方预测一段确定性 Python 程序打印的唯一值，再实际运行核对。数学游戏则由外部语言模型评判数值或符号答案；无效题目会受到惩罚。\n\n只有出题者答对、对手答错才得正分；双方都对记零分，出题者答错则扣分。GRPO 在同组样本内比较奖励，让出题者更倾向于提出自己能解、对手却解不出的题。"
+methodSource: "https://openreview.net/attachment?id=b3dPMokQki&name=pdf#page=3"
 resultsEn: "Across Qwen3 and Llama models from 1B to 4B parameters, SAGE reports gains up to 10% on MATH, 8% on MBPP, and 6% on ARC-Challenge, plus transfer between code and mathematics."
 resultsZh: "在 1B 到 4B 的 Qwen3 与 Llama 模型上，SAGE 报告在 MATH、MBPP、ARC-Challenge 上最高分别提升 10%、8% 和 6%，并观察到代码与数学之间的迁移。"
 limitationsEn: "Math-Game inherits errors and biases from an LLM judge, and the reward can encourage narrow adversarial puzzles rather than broad competence. Results are limited to relatively small models and selected domains."

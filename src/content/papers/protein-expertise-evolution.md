@@ -17,14 +17,15 @@ readNext: ["learning-to-evolve", "discovery-to-application-loop"]
 featured: false
 evidenceStatus: "abstract-checked"
 checkedSections: []
-verifiedAt: "2026-10-16"
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://openreview.net/pdf?id=NeNWeyfUJj", "https://recynie.github.io/publication/language-guided-protein-optimization"]
 summaryEn: "Instead of updating model weights, this framework evolves an external pool of modular protein-design expertise. Language critiques provide dense directions, and a mutation tree records how reusable expertise blocks branch and improve."
 summaryZh: "该框架不更新模型权重，而是演化外部模块化蛋白设计知识池。语言批评提供稠密方向，突变树记录可复用知识块如何分支与改进。"
 problemEn: "Protein fitness feedback is sparse and expensive, while RL parameter updates consume substantial compute and hide scientific lessons inside weights."
 problemZh: "蛋白适应度反馈稀疏且昂贵，RL 参数更新计算开销大，还把科学经验隐藏在权重中。"
-methodEn: "A generator proposes mutations conditioned on sampled expertise, critics translate outcomes into language feedback, and a curator refines or branches expertise blocks in a discrete mutation tree for reuse."
-methodZh: "生成器依据抽取的知识块提出突变，批评器把结果转成语言反馈，筛选器在离散突变树中修订或分支知识块以供复用。"
+methodEn: "The study asks where a model should retain experience. Its alternative to reinforcement learning keeps model weights fixed and represents expertise as distinct, readable entries in an external collection.\n\nA scalar score summarizes an outcome, while a language critique records an interpretation of that outcome. The tree of expertise versions makes it possible to inspect which ideas persisted, changed or acquired competing interpretations.\n\nThe comparison with weight-based learning considers both performance on held-out cases and the amount of feedback consumed. These measures assess the efficiency of adaptation, not whether a language explanation establishes a biological mechanism."
+methodZh: "论文比较两种保存经验的方式：一种通过强化学习把经验写入模型参数；另一种固定权重，把专业知识拆成彼此独立、可阅读的条目，保存在模型之外。\n\n标量分数概括一次评估的结果，语言评语则记录对结果的解释。不同版本的知识条目形成树状记录，读者可以追溯哪些观点得到保留、哪些被修订、哪些出现了不同解释。\n\n作者将这种方式与更新权重的基线比较，既看留出样本上的表现，也看消耗了多少次反馈。两项指标衡量的是学习效率，不能据此认定语言解释揭示了生物学机制。"
+methodSource: "https://recynie.github.io/publication/language-guided-protein-optimization"
 resultsEn: "On protein-stability optimization, expertise evolution converges faster and finds higher-quality solutions than RL baselines with lower compute. The author poster reports 52.3% Pass@1 and stronger sample efficiency."
 resultsZh: "在蛋白稳定性优化上，知识演化比 RL 基线收敛更快、解质量更高且计算更少；作者海报报告 Pass@1 为 52.3%，样本效率也更强。"
 limitationsEn: "Fitness predictors and language critics can be wrong, and computational stability is not equivalent to laboratory function or safety. Reported evidence needs wet-lab validation before biological use."

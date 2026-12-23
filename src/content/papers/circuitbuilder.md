@@ -16,15 +16,16 @@ relatedPapers: ["alphaapollo", "soft-mellowmax-planning", "discovery-to-applicat
 readNext: ["alphaapollo", "soft-mellowmax-planning"]
 featured: false
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://openreview.net/pdf?id=JNsTWIukjQ", "https://arxiv.org/abs/2603.17075"]
 summaryEn: "CircuitBuilder frames efficient arithmetic-circuit synthesis as a single-player game. Reinforcement-learning agents choose additions and multiplications until they construct a target polynomial within a fixed operation budget."
 summaryZh: "CircuitBuilder 把高效算术电路合成建模为单人游戏；强化学习智能体依次选择加法和乘法，在固定操作预算内构造目标多项式。"
 problemEn: "Finding minimal circuits for polynomials is combinatorial and quickly defeats exhaustive search, yet exact symbolic equality provides unusually clean verification for learned discovery."
 problemZh: "为多项式寻找最小电路是组合问题，穷举很快失效；但精确的符号等价性又为学习式发现提供了难得清晰的验证信号。"
-methodEn: "The study compares an AlphaZero-style PPO policy with MCTS against Soft Actor-Critic in an MDP whose states are partial circuit DAGs, actions add algebraic gates, and curriculum raises target complexity."
-methodZh: "研究在一个以部分电路 DAG 为状态、添加代数门为动作并逐步提高目标复杂度的 MDP 中，对比 AlphaZero 风格的 PPO+MCTS 与软演员评论家算法。"
+methodEn: "Start with variables and the constant 1. A move chooses two existing nodes and adds their sum or product as a new node. Previously computed expressions remain available for reuse. The goal is to produce the target polynomial in as few moves as possible.\n\nThe authors enumerate reachable polynomials under a gate budget, paying particular attention to targets with several shortest constructions. Known shortest paths supply examples for pretraining a network that reads both the partial circuit graph and the encoded target.\n\nMonte Carlo tree search uses the network’s policy and value predictions to explore moves. PPO learns from those trajectories using the original policy probabilities, not search visit counts, in its update ratio. A comparison agent instead learns action values from replay using discrete SAC."
+methodZh: "起点只有变量和常数 1。每步从已有节点选两个，把它们的和或积作为新节点加入电路。算过的中间式可反复利用，目标是用尽量少的操作构造出指定多项式。\n\n作者在给定门数内枚举可达多项式，特别关注存在多条最短构造路径的目标。已知最短路径提供预训练样例，网络同时读取当前电路图和目标编码，预测下一步动作与当前局面的价值。\n\n蒙特卡洛树搜索用网络预测探索下一步。PPO 从搜索轨迹学习，但计算更新所需的概率比时，分母用采样时的网络策略概率，而非树搜索访问频率。对照方法则用离散 SAC 从回放数据学习动作价值。"
+methodSource: "https://arxiv.org/pdf/2603.17075v1#page=4"
 resultsEn: "SAC achieves the strongest success rates on two-variable targets, while PPO+MCTS scales better to three variables and improves steadily on harder instances, recovering optimal or near-optimal circuits on held-out polynomials."
 resultsZh: "SAC 在双变量目标上成功率最高，PPO+MCTS 则更好地扩展到三变量并在更难实例上持续提升，还能在未见多项式上恢复最优或近最优电路。"
 limitationsEn: "Experiments use small finite-field polynomials and modest circuit complexities, far from general algebraic-circuit discovery. Sparse rewards and rapidly growing action spaces remain major scaling barriers."

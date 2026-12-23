@@ -16,15 +16,16 @@ relatedPapers: ["inspo", "verified-synthetic-data", "shape-of-thought"]
 readNext: ["inspo", "verified-synthetic-data"]
 featured: false
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://openreview.net/pdf?id=nT1gTSAf07", "https://arxiv.org/abs/2502.05400"]
 summaryEn: "DNPO keeps iterative self-training from stagnating by relabeling synthetic samples as model quality changes and injecting controlled trainable noise into preference optimization to maintain useful pressure between positive and negative pairs."
 summaryZh: "DNPO 随模型质量变化动态重标自合成样本，并在偏好优化中加入可控可训练噪声，维持正负样本之间的有效压力，从而避免迭代自训练停滞。"
 problemEn: "Self-generated preference data quickly becomes stale as the model catches up to its own examples, causing pair quality and learning margins to collapse after a few iterations."
 problemZh: "当模型迅速追上自己生成的样例时，自生成偏好数据会变得过时，样本对质量与学习间隔在几轮后坍缩。"
-methodEn: "Dynamic sample labeling selects and relabels high-quality model and human data into preference pairs. Noise preference optimization learns an adversarial noise variable in a min-max objective to preserve separation and robustness."
-methodZh: "动态样本标注从模型与人工数据中选择高质量内容并重新构造偏好对；噪声偏好优化在极小极大目标中学习对抗噪声变量，以维持间隔与稳健性。"
+methodEn: "At every round the current model answers the prompts again. A stronger evaluator scores the generated answer and the human example for each prompt. The higher-scoring response becomes the preferred one, so the human answer need not stay positive across rounds.\n\nA frozen copy of the current policy supplies reference probabilities. A small network reads its last hidden state to predict the size of Gaussian noise applied only to the reference logits for the rejected response. The answering model’s own logits are left unperturbed.\n\nThe noise network learns to narrow the preference margin under a variance penalty, while the policy learns to widen it. The implementation updates both in one pass with separate gradient paths. Fresh generations are then evaluated and paired for the next round."
+methodZh: "每轮都让当前模型重新回答同一批提示。更强的评估模型分别给生成回答和人工示例打分，高分者作为优选，低分者作为拒绝项。人工答案不再固定是正例，下一轮可以重新判定。\n\n冻结当前策略的一个副本作为参考模型。小网络读取它的最后一层隐藏状态，预测高斯噪声的大小。只在参考模型为拒绝回答计算的原始分数上加噪，不扰动答题模型自身的输出分数。\n\n噪声网络在方差惩罚约束下尝试缩小偏好间隔，答题策略则学习把间隔拉大。实现时分别控制两条梯度路径，在同一次迭代里更新双方。新策略再生成回答，重新评分配对。"
+methodSource: "https://arxiv.org/pdf/2502.05400v4#page=3"
 resultsEn: "With Zephyr-7B, DNPO reports an average 2.6% gain across benchmarks and a 29.4% win–loss gap over the baseline in GPT-4 evaluations, with improvements persisting across iterations."
 resultsZh: "在 Zephyr-7B 上，DNPO 报告多基准平均提升 2.6%，GPT-4 评估中相对基线的胜负差为 29.4%，且提升能跨迭代维持。"
 limitationsEn: "Human data remains part of labeling, GPT-4 judgments are not ground truth, and adversarial noise adds optimization complexity. Better synthetic preference margins do not ensure factual or safety gains."

@@ -16,15 +16,16 @@ relatedPapers: ["agent0-vl", "world-action-verifier", "test-time-self-distillati
 readNext: ["agent0-vl", "world-action-verifier"]
 featured: false
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://openreview.net/pdf?id=5XGfbXlFmA", "https://arxiv.org/abs/2602.05570"]
 summaryEn: "TangramSR tests whether Vision-Language Models can iteratively correct precise continuous placement, rotation, and scale predictions. A training-free verifier–refiner loop feeds geometric consistency scores back into the model's context."
 summaryZh: "TangramSR 测试视觉语言模型能否迭代修正连续空间中的精确位置、旋转与缩放预测。无需训练的 verifier–refiner 闭环把几何一致性分数反馈到模型上下文。"
 problemEn: "Models that succeed on discrete visual questions can still fail when a few pixels or degrees determine correctness. Standard benchmarks hide this continuous precision gap."
 problemZh: "能做好离散视觉问答的模型，仍可能在几像素或几度误差就决定成败时失败；标准基准掩盖了这种连续精度缺口。"
-methodEn: "The benchmark uses Tangram assembly as a controlled continuous task. A VLM proposes piece parameters, a geometry engine computes overlap feedback, and the model receives prior attempts plus numeric hints for repeated in-context refinement without weight updates."
-methodZh: "基准使用七巧板拼装作为可控连续任务。VLM 提出图块参数，几何引擎计算重叠反馈，模型把历史尝试与数值提示放入上下文，在不更新权重的情况下反复修正。"
+methodEn: "A vision-language model sees a tangram silhouette and returns numeric parameters in JSON. Single-piece tests fix two of position, angle and size to isolate the third. A two-piece test asks for both positions and scores the combined shape.\n\nA geometry engine renders the prediction and compares it with the target by intersection over union (IoU). For single-piece refinement, the reward also subtracts a small penalty for normalized position error.\n\nThe model sees the previous IoU and a hint to make a small correction, without updating its weights. The loop retains the best candidate and stops at the IoU threshold or budget. A local grid search can further refine position if needed."
+methodZh: "视觉语言模型观察七巧板轮廓，以 JSON 输出几何参数。单块测试固定位置、角度、尺寸中的两项，单独考察第三项；双块测试要求同时预测两个位置，按拼成的整体评分。\n\n几何引擎渲染预测结果，用交并比（IoU）衡量预测图形与目标的重合度。单块修正时，奖励还会按归一化位置误差扣除少量分数。\n\n模型看到上轮 IoU 和小幅修正的提示后再次预测，权重保持不变。系统保留最佳候选，达到 IoU 阈值或用尽预算就停止。若位置仍不够准，还可在最佳坐标附近做局部网格搜索。"
+methodSource: "https://arxiv.org/pdf/2602.05570v1#page=4"
 resultsEn: "Across five VLMs, average IoU is 0.41 for single-piece tasks and 0.23 for two-piece composition. On medium-triangle cases, recursive refinement raises IoU from 0.63 to 0.932."
 resultsZh: "在五种 VLM 上，单图块任务平均 IoU 为 0.41，两图块组合降至 0.23；在中等三角形案例中，递归修正把 IoU 从 0.63 提升到 0.932。"
 limitationsEn: "The verifier uses geometric feedback tied closely to a known target, which may not exist in open-world spatial tasks. Tangram success does not establish physical feasibility or robustness in robotics."

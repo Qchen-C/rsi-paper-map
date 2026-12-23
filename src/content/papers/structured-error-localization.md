@@ -16,15 +16,16 @@ relatedPapers: ["reasoning-decision-pivots", "world-action-verifier", "solution-
 readNext: ["reasoning-decision-pivots", "solution-verifier-gain"]
 featured: false
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://openreview.net/pdf?id=QbL99Fyqsl"]
 summaryEn: "Thought-ICS makes reasoning a sequence of complete, semantically coherent thoughts so a model can identify its first erroneous decision. It then backtracks to the last correct thought and samples an alternative continuation."
 summaryZh: "Thought-ICS 把推理组织为一系列完整且语义连贯的思考单元，使模型能定位第一个错误决策；随后回退到最后一个正确思考，并重新采样后续路径。"
 problemEn: "Repeatedly asking an LLM to revise does not reliably improve reasoning because unstructured chain-of-thought lacks stable boundaries for detecting and localizing mistakes."
 problemZh: "反复要求 LLM 修改并不能可靠改善推理，因为非结构化思维链缺乏稳定边界，难以检测和定位错误。"
-methodEn: "Generation proceeds one deliberate thought at a time. After verification, the model names the earliest bad step; the system preserves the correct prefix, resamples from that boundary, and iterates."
-methodZh: "生成按一个个明确思考单元推进；验证后，模型指出最早错误步骤，系统保留正确前缀，从该边界重新采样并迭代。"
+methodEn: "Thought-ICS asks the model to produce one complete observation, calculation or deduction per call. Each new step extends the original question and the existing steps, creating explicit boundaries before any correction is attempted.\n\nThe system checks the final answer before looking for a faulty step. The authors compare checking against a known answer with relying on the model’s own judgment to distinguish detecting an error from locating it.\n\nFor a rejected answer, the model reviews the whole trace and identifies the first faulty step. The system keeps only the preceding steps and generates a new continuation. It stops if the answer passes, no error can be located or the budget runs out."
+methodZh: "Thought-ICS 每次只让模型给出一项完整的观察、计算或推断。新步骤与原题、已有步骤一起构成下一次输入，因此纠错时不必再切分整段推理。\n\n系统先单独判断最终答案是否有误。实验分别用标准答案和模型自判来做这一步，以区分“知道答案错了”和“找到错在哪里”两种能力。\n\n若答案被判错，模型回看完整过程，指出最早出错的一步。系统只保留此前的步骤，从分岔处重新生成后续推理。答案通过、找不到错误或预算用尽时停止。"
+methodSource: "https://openreview.net/pdf?id=QbL99Fyqsl#page=3"
 resultsEn: "With oracle verification of incorrect reasoning, Thought-ICS delivers a reported 20–40% self-correction lift. In autonomous operation it outperforms contemporary self-correction baselines."
 resultsZh: "在由 oracle 确认推理错误时，Thought-ICS 报告带来 20–40% 的自纠提升；在完全自主设置下也超过当时的自纠基线。"
 limitationsEn: "Oracle-assisted results isolate localization from real verification, while autonomous quality still depends on the model's fallible judge. Discrete thought boundaries add tokens and can impose an artificial decomposition."

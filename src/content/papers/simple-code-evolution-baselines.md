@@ -16,15 +16,16 @@ relatedPapers: ["omega", "causalevolve", "llm-fe"]
 readNext: ["causalevolve", "omega"]
 featured: true
 evidenceStatus: "abstract-checked"
-checkedSections: []
-verifiedAt: "2026-10-16"
+checkedSections: ["method"]
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://arxiv.org/abs/2602.16805", "https://openreview.net/pdf?id=QSWFqDcveB"]
 summaryEn: "This study compares sophisticated LLM code-evolution pipelines with two simple search baselines across mathematical bounds, agentic scaffolds, and machine-learning competitions. The baselines match or exceed the complex methods in every studied domain."
 summaryZh: "该研究在数学界、智能体脚手架与机器学习竞赛中，把复杂 LLM 代码进化流程与两个简单搜索基线比较；简单基线在所有研究领域都达到或超过复杂方法。"
 problemEn: "Code-evolution systems often bundle many design choices but are evaluated against weak baselines, making it unclear whether evolutionary machinery, prompt knowledge, search-space design, or evaluation noise drives the result."
 problemZh: "代码进化系统常捆绑许多设计选择，却只与弱基线比较，因此不清楚真正驱动结果的是进化机制、提示中的领域知识、搜索空间设计还是评估噪声。"
-methodEn: "The authors implement IID random sampling and a lightweight sequentially conditioned search, then compare them under matched budgets in mathematical discovery, scaffold design, and Kaggle-style ML tasks. They separately analyze search spaces, domain prompts, and stochastic evaluation."
-methodZh: "作者实现 IID 随机采样与轻量顺序条件搜索，并在匹配预算下用于数学发现、脚手架设计和 Kaggle 风格机器学习任务，同时分别分析搜索空间、领域提示与随机评估。"
+methodEn: "The independent baseline generates programs from the same task prompt without seeing earlier attempts. It evaluates all candidates and returns the best mathematical bound or validation score.\n\nSequential conditioned sampling adds a single feedback channel. Each generation sees a random subset of programs that ran successfully in the preceding generation. Better scores do not make a program more likely to enter that context.\n\nThe authors compare both baselines with evolutionary searches under task-specific budgets, including 24 hours per ML competition. They also vary the mathematical formulation and reevaluate promising agent designs repeatedly to separate search gains from domain knowledge and lucky scores."
+methodZh: "独立采样基线反复使用同一任务提示生成程序，不展示先前尝试。评估全部候选后，按找到的数学界或验证集得分选出最终程序。\n\n顺序条件采样只增加一条反馈通道：从上一代成功运行的程序中随机抽取一部分，作为生成下一代的上下文。程序得分更高，并不会因此更容易被抽中。\n\n作者在各任务规定的预算下与进化搜索比较，例如每场机器学习竞赛限时 24 小时。他们还改变数学问题的表述，反复复测有潜力的智能体框架，区分搜索策略、领域知识和偶然高分的影响。"
+methodSource: "https://arxiv.org/pdf/2602.16805v2#page=3"
 resultsEn: "Simple baselines match or outperform specialized systems across all three domains. In math, problem formulation and domain knowledge set the ceiling; in scaffold search, noisy small evaluations select weak designs; in ML competitions, the simple sequential baseline matches or beats AIDE on six of ten tasks."
 resultsZh: "简单基线在三个领域均匹配或超过专用系统。数学任务中，问题表述与领域知识决定上限；脚手架搜索中，小数据高噪评估会选出较差设计；机器学习竞赛中，简单顺序基线在 10 个任务中的 6 个匹配或超过 AIDE。"
 limitationsEn: "The study evaluates selected implementations and budgets rather than every code-evolution design. Stronger methods may help in search spaces or feedback regimes not covered here."

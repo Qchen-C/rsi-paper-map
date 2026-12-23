@@ -17,14 +17,15 @@ readNext: ["contextual-drag", "posttrainbench"]
 featured: true
 evidenceStatus: "full-text-checked"
 checkedSections: ["introduction", "method", "experiments", "conclusion"]
-verifiedAt: "2026-10-16"
+verifiedAt: "2026-12-22"
 evidenceSources: ["https://arxiv.org/html/2511.16043v2", "https://github.com/aiming-lab/Agent0"]
 summaryEn: "Agent0 is a fully autonomous, zero-external-data training framework in which a curriculum agent and a reasoning executor co-evolve from the same base model. The curriculum proposes frontier tasks, while the executor learns to solve them through multi-turn interaction with a sandboxed code interpreter."
 summaryZh: "Agent0 是一个不依赖外部训练数据的自主学习框架：课程生成智能体与推理执行智能体由同一个基础模型出发协同进化。前者持续提出位于能力边界的任务，后者借助沙箱代码解释器进行多轮推理并从结果中学习。"
 problemEn: "Self-improving reasoning systems usually depend on curated prompts, stronger teacher models, or fixed task generators, so their improvement frontier remains externally constrained."
 problemZh: "现有自我改进推理系统往往依赖人工整理的题目、更强教师模型或固定任务生成器，因此能力提升的边界仍受外部数据和设计约束。"
-methodEn: "Agent0 alternates two learning processes. A curriculum policy is rewarded for proposing non-repetitive tasks on which the executor is uncertain and uses tools; the filtered frontier tasks then train an executor with multi-turn code execution, majority-vote pseudo-labels, and ambiguity-aware dynamic policy optimization (ADPO)."
-methodZh: "Agent0 交替训练两个策略：课程策略依据执行器的不确定性、工具使用频率和重复惩罚来生成非重复的前沿任务；筛选后的任务再通过多轮代码执行、多数投票伪标签以及歧义感知动态策略优化（ADPO）训练执行器。"
+methodEn: "Two copies of a base model take turns teaching each other. The curriculum agent proposes tasks and the executor samples several answers per task. The difficulty reward peaks when about half agree on the most common answer. Tool calls earn a capped bonus; near-duplicate questions incur a penalty.\n\nFreeze the question writer and retain tasks near that agreement level. The executor alternates reasoning with sandboxed Python calls, feeding outputs or errors into its next turn. A trajectory earns a reward if its answer matches the plurality vote, not an external key.\n\nWhen agreement is low, ADPO downweights the noisy vote but relaxes the upper clipping bound so rare alternatives can gain probability. The updated executor then supplies fresh difficulty estimates for the next curriculum round."
+methodZh: "同一基础模型分成出题和解题两套策略。每道新题让执行器作答多次，最常见答案得票接近一半时，出题方的难度奖励最高。工具调用有封顶加分，同批题目过于相似则扣分。\n\n固定出题策略，保留得票率在这一范围附近的题。执行器交替推理和调用 Python 沙箱，把输出或报错带入下一轮。轨迹的答案与票数最多的答案一致就得分，不需要外部标准答案。\n\n当投票分歧较大时，ADPO 一方面降低这份伪标签对训练的影响，另一方面放宽概率比的裁剪上限，让低概率解法有更大的上升空间。更新后的执行器再为下一轮出题提供难度反馈。"
+methodSource: "https://arxiv.org/pdf/2511.16043v2#page=3"
 resultsEn: "Across ten reasoning benchmarks, the Qwen3-8B executor raises the reported math average from 49.2 to 58.2 and the general-reasoning average from 34.5 to 42.1. Ablations show losses when curriculum training, tool rewards, repetition control, ADPO, or multi-turn interaction is removed, and three iterations continue improving the math average from 55.1 to 58.2."
 resultsZh: "在十个推理基准上，Qwen3-8B 执行器的数学平均分由 49.2 提升到 58.2，通用推理平均分由 34.5 提升到 42.1。消融实验表明，去掉课程训练、工具奖励、重复控制、ADPO 或多轮交互都会退化；三轮迭代还将数学平均分从 55.1 持续推高到 58.2。"
 limitationsEn: "The evidence is limited to Qwen3 4B/8B models and reasoning-oriented benchmarks. The loop also requires repeated RL rollouts and sandboxed tool execution, while majority-vote pseudo-labels can still be noisy even though ADPO is designed to reduce their harm."
